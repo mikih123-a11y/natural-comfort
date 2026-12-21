@@ -97,7 +97,7 @@ const STEP=50;let PMIN=0,PMAX=0;
 const wOf=m=>m.dims?m.dims.w:0;
 const hasFilters=()=>F.size.length||F.fin.length||F.min!==null||F.max!==null||F.sort!=='rec';
 function base(q){q=q.trim().toLowerCase();return DATA.models.filter(m=>(active==='all'||groupOf(m)===active||m.line_id===active)&&(!q||[m.name,m.line,m.dims?.w,m.dims?.h,...(m.finishes||[]).map(x=>fin(x)?.name)].join(' ').toLowerCase().includes(q)))}
-const matchExcept=(m,skip)=>(skip==='size'||!F.size.length||F.size.includes(String(wOf(m))))&&(skip==='fin'||!F.fin.length||(m.finishes||[]).some(f=>F.fin.includes(f)))&&(skip==='price'||F.min===null||(typeof m.price==='number'&&m.price>=F.min))&&(skip==='price'||F.max===null||(typeof m.price==='number'&&m.price<=F.max));
+const matchExcept=(m,skip)=>(skip==='size'||!F.size.length||F.size.includes(String(wOf(m))))&&(skip==='fin'||!F.fin.length||(m.finishes||[]).some(f=>F.fin.includes(f)))&&(skip==='price'||F.min===null||typeof m.price!=='number'||m.price>=F.min)&&(skip==='price'||F.max===null||typeof m.price!=='number'||m.price<=F.max);
 function buildSide(q){const pool=base(q||'');const cnt=(skip,pred)=>pool.filter(m=>matchExcept(m,skip)&&pred(m)).length;const H=[];
   const prices=pool.map(m=>m.price).filter(p=>typeof p==='number');PMIN=prices.length?Math.floor(Math.min(...prices)/STEP)*STEP:0;PMAX=prices.length?Math.ceil(Math.max(...prices)/STEP)*STEP:0;
   const ws=[...new Set(pool.map(wOf).filter(Boolean))].sort((a,b)=>a-b);

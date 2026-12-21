@@ -89,7 +89,9 @@ export default async (request, context) => {
     name: m.name,
     description: prodDesc,
     url: canonical,
-    brand: { '@type': 'Brand', name: 'Natural Comfort' },
+    /* היצרן נלקח מהקטלוג. דגם ללא שדה brand הוא של Natural Comfort.
+       דגם של מותג אחר מוצהר בשמו, כדי לא לייחס יצרן שגוי. */
+    brand: { '@type': 'Brand', name: m.brand || 'Natural Comfort' },
     category: line || undefined,
     image: rends.length ? rends.map((x) => abs(x.image)).filter(Boolean).slice(0, 8) : undefined,
     material: fin && fin.name ? fin.name : undefined,

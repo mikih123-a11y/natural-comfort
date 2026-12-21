@@ -223,8 +223,8 @@ fetch('/products/catalog.json').then(r => r.json()).then(d => {
     (skip === 'size' || !F.size.length || F.size.includes(String(sizeOf(m)))) &&
     (skip === 'fin'  || !F.fin.length  || (m.finishes || []).some(f => F.fin.includes(f))) &&
     (skip === 'door' || !F.door.length || F.door.includes((m.identity || {}).door_type || '')) &&
-    (skip === 'price' || (F.min === null || (typeof m.price === 'number' && m.price >= F.min))) &&
-    (skip === 'price' || (F.max === null || (typeof m.price === 'number' && m.price <= F.max)));
+    (skip === 'price' || F.min === null || typeof m.price !== 'number' || m.price >= F.min) &&
+    (skip === 'price' || F.max === null || typeof m.price !== 'number' || m.price <= F.max);
   const countIf = (skip, pred) => mine.filter(m => matchExcept(m, skip) && pred(m)).length;
 
   const DOORS = { sliding: 'דלתות הזזה', hinged: 'דלתות פתיחה' };

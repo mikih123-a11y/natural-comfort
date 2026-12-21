@@ -111,21 +111,15 @@
 
 
 # ─────────── דומיין אחד בלבד ───────────
-# ⚠ מנוטרל בכוונה. להפעיל רק אחרי ש-naturalcomfort.co.il מחובר ועובד ב-Netlify.
-# אם תפעיל את זה לפני כן, הדומיין הזמני יפנה לדומיין שעוד לא עונה והאתר ייעלם.
-# להפעלה: למחוק את סימני ה-# מ-10 השורות הבאות.
-#
-# [[redirects]]
-#   from = "https://nc-visualizer.netlify.app/*"
-#   to = "https://naturalcomfort.co.il/:splat"
-#   status = 301
-#   force = true
-#
-# [[redirects]]
-#   from = "https://www.naturalcomfort.co.il/*"
-#   to = "https://naturalcomfort.co.il/:splat"
-#   status = 301
-#   force = true
+# הופעל 21.12.2026 בשעה 12:20, אחרי שהדומיין עבר ל-Netlify
+# ותעודת Let's Encrypt הונפקה (11:25).
+# הדומיין הזמני מפנה לדומיין האמיתי כדי למנוע תוכן כפול בגוגל.
+
+[[redirects]]
+  from = "https://nc-visualizer.netlify.app/*"
+  to = "https://naturalcomfort.co.il/:splat"
+  status = 301
+  force = true
 
 
 # ─────────── הפניות מהאתר הישן ───────────

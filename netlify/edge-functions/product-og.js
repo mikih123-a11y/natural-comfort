@@ -87,6 +87,8 @@ export default async (request, context) => {
   const product = {
     '@type': 'Product',
     name: m.name,
+    /* מזהה קבוע, זהה לזה שבמערכת ניהול המחירים. שדה מומלץ של Google. */
+    sku: 'NC-' + String(m.id).toUpperCase().replace(/[^A-Z0-9]+/g, '-').replace(/^-|-$/g, ''),
     description: prodDesc,
     url: canonical,
     /* היצרן נלקח מהקטלוג. דגם ללא שדה brand הוא של Natural Comfort.
@@ -118,7 +120,7 @@ export default async (request, context) => {
   /* quote: ללא offers כלל. עדיף היעדר מחיר על מחיר שגוי. */
 
   const crumbs = [{ name: 'דף הבית', item: `${url.origin}/` }];
-  if (line) crumbs.push({ name: line, item: `${url.origin}/category.html?group=${encodeURIComponent(m.line_id || '')}` });
+  if (line) crumbs.push({ name: line, item: `${url.origin}/category.html?line=${encodeURIComponent(m.line_id || '')}` });
   crumbs.push({ name: m.name, item: canonical });
 
   const ld = {

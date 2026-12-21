@@ -357,6 +357,9 @@ $('#send').addEventListener('click', async () => {
     total: totalTxt, shipping: shipT, items: items
   };
 
+  /* האם ההזמנה כבר נשמרה אצלנו. קובע מה עושים אם ההתראה במייל נכשלת. */
+  let savedOk = false;
+
   try{
     // 1. שמירה אצלנו — זה מה שמזין את מסך ההזמנות באדמין
     const save = await fetch('/api/order', {
@@ -372,7 +375,8 @@ $('#send').addEventListener('click', async () => {
         items, total:totalTxt, total_num: t, shipping_num: shipT
       })
     }).catch(()=>null);
-    if(!save || !save.ok) console.warn('order save failed');
+    savedOk = !!(save && save.ok);
+    if(!savedOk) console.warn('order save failed');
 
     // 2. התראה במייל דרך Netlify Forms
     const res = await fetch('/', {
@@ -383,10 +387,21 @@ $('#send').addEventListener('click', async () => {
     if(!res.ok) throw new Error('status ' + res.status);
     order.sent = true;
   }catch(e){
-    /* השליחה נכשלה — לא מאבדים את ההזמנה, פותחים וואטסאפ עם הכל */
     console.warn('order post failed', e);
-    order.sent = false;
+    order.sent = savedOk;
     ncCart.saveOrder(order);
+
+    /* 21.12.2026 — תיקון כפילות.
+       אם ההזמנה כבר נשמרה אצלנו ורק ההתראה במייל נכשלה, אסור לשלוח את הלקוח
+       לוואטסאפ: הוא ישלח את אותה הזמנה פעם שנייה ואנחנו נראה שתיים.
+       ההזמנה אצלנו, ממשיכים לדף התודה. */
+    if(savedOk){
+      ncCart.clear();
+      location.href = '/thank-you.html?o=' + encodeURIComponent(num);
+      return;
+    }
+
+    /* ההזמנה לא נשמרה בכלל — זה המקרה היחיד שבו וואטסאפ הוא הגיבוי */
     const txt = `הזמנה ${num}\n${data.name} · ${data.phone}\n${data.street}${data.apartment?' דירה '+data.apartment:''}, ${data.city}\n\n`
               + data.order_items + `\n\nסה״כ: ${totalTxt}\nמדידה: ${data.measure}`
               + (data.measure_note ? `\nמידות שנמסרו: ${data.measure_note}` : '');

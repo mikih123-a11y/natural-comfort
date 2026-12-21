@@ -126,6 +126,7 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(32px,4.4vw,50px);l
 <body>
 
 <div id="nc-header"></div>
+<script src="/site.js" defer></script>
 <script src="/site-header.js"></script>
 
 <main class="wrap">
@@ -274,7 +275,7 @@ fetch('/products/catalog.json').then(r => r.json()).then(d => {
       <div class="ph"><span class="sz-tag">${byType ? d.lines[m.line_id].name : sizeLabel(m.line_id, sizeOf(m))}</span>
         ${(m.renders && m.renders[0]) ? `<img src="${m.renders[0].thumb}" alt="${m.name}" loading="lazy">` : ''}</div>
       <div class="b"><h3>${m.name}</h3><div class="dm">${dm(m)}</div>
-        <div class="pr">${m.price ? nis(m.price) : 'מחיר לפי התאמה'}</div><div class="dots">${dots}${extra}</div></div></a>`;
+        <div class="pr">${m.price_status === 'quote' ? 'לפי הצעת מחיר' : (m.price ? (m.price_status === 'from' ? 'החל מ־' : '') + nis(m.price) : 'מחיר לפי התאמה')}</div><div class="dots">${dots}${extra}</div></div></a>`;
   };
 
   function chips() {

@@ -1,14 +1,24 @@
+# Natural Comfort — Netlify
+# עודכן 21.12.2026 לקראת מעבר הדומיין ל-naturalcomfort.co.il
+
 [build]
   publish = "."
   functions = "netlify/functions"
 
 [functions]
   node_bundler = "esbuild"
-  external_node_modules = ["@netlify/blobs"]
-  included_files = ["viz/viz-catalog.json"]
+  external_node_modules = ["@netlify/blobs", "@napi-rs/canvas"]
+  included_files = [
+    "viz/viz-catalog.json",
+    "products/catalog.json",
+    "netlify/functions/og-fonts/*"
+  ]
 
 [functions.generate]
   timeout = 120
+
+
+# ─────────── כותרות אבטחה ───────────
 
 [[headers]]
   for = "/*"
@@ -16,9 +26,35 @@
     X-Frame-Options = "SAMEORIGIN"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=()"
+    # CSP במצב דיווח בלבד. אחרי שבוע בלי חריגות אמיתיות — להחליף ל-Content-Security-Policy.
+    Content-Security-Policy-Report-Only = "default-src 'self'; script-src 'self' 'unsafe-inline' https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://www.facebook.com https://*.netlify.app; connect-src 'self' https://www.facebook.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'"
+
+# עמוד ההדמיה צריך מצלמה והעלאת תמונה
+[[headers]]
+  for = "/viz/*"
+  [headers.values]
+    Permissions-Policy = "camera=(self), microphone=(), geolocation=(), payment=()"
+
+# הקטלוג מחזיק מחירים — לא נשמר לשנה
+[[headers]]
+  for = "/products/catalog.json"
+  [headers.values]
+    Cache-Control = "public, max-age=300, must-revalidate"
+
+# תמונות מוצר — אפשר cache ארוך
+[[headers]]
+  for = "/products/*.jpg"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
 
 [[headers]]
-  for = "/products/*"
+  for = "/products/*.png"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/products/thumbs/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
@@ -27,7 +63,15 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
-# סודות לעולם לא עולים לאוויר
+# Chrome מציע התקנה רק עם סוג התוכן הנכון
+[[headers]]
+  for = "/manifest.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json; charset=utf-8"
+
+
+# ─────────── קבצים שלא מוגשים לציבור ───────────
+
 [[redirects]]
   from = "/key.txt"
   to = "/404.html"
@@ -39,3 +83,130 @@
   to = "/404.html"
   status = 404
   force = true
+
+# קוד שרת לא מוגש כקובץ סטטי
+[[redirects]]
+  from = "/*.mjs"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/package.json"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/package-lock.json"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/width-tiers.txt"
+  to = "/404.html"
+  status = 404
+  force = true
+
+
+# ─────────── דומיין אחד בלבד ───────────
+# ⚠ מנוטרל בכוונה. להפעיל רק אחרי ש-naturalcomfort.co.il מחובר ועובד ב-Netlify.
+# אם תפעיל את זה לפני כן, הדומיין הזמני יפנה לדומיין שעוד לא עונה והאתר ייעלם.
+# להפעלה: למחוק את סימני ה-# מ-10 השורות הבאות.
+#
+# [[redirects]]
+#   from = "https://nc-visualizer.netlify.app/*"
+#   to = "https://naturalcomfort.co.il/:splat"
+#   status = 301
+#   force = true
+#
+# [[redirects]]
+#   from = "https://www.naturalcomfort.co.il/*"
+#   to = "https://naturalcomfort.co.il/:splat"
+#   status = 301
+#   force = true
+
+
+# ─────────── הפניות מהאתר הישן ───────────
+# פעילות כבר עכשיו ולא מזיקות: אין באתר הזמני כתובות /Product או /Category.
+# מבנה ישן: /Category/0/{id}/0/0/{slug} ו-/Product/{id}/{slug}
+# הפניות מדויקות לפי מזהה יתווספו אחרי ייצוא הכתובות מ-Search Console.
+# עד אז: אף כתובת ישנה לא מחזירה 404, כולן נוחתות במקום סביר.
+
+[[redirects]]
+  from = "/Product/*"
+  to = "/#shop"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/Category/*"
+  to = "/#shop"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/Page/*"
+  to = "/about"
+  status = 301
+  force = true
+
+# עמודי חשבון ועגלה של המערכת הישנה — אין להם מקבילה
+[[redirects]]
+  from = "/SignIn.aspx"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/MyAccount.aspx"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/mybasket.aspx"
+  to = "/cart.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ContactUs.aspx"
+  to = "/about"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/RegisterMailingList.aspx"
+  to = "/"
+  status = 301
+  force = true
+
+
+# ─────────── כתובות נקיות ───────────
+
+[[redirects]]
+  from = "/about"
+  to = "/about.html"
+  status = 200
+
+[[redirects]]
+  from = "/gallery"
+  to = "/gallery.html"
+  status = 200
+
+[[redirects]]
+  from = "/terms"
+  to = "/terms.html"
+  status = 200
+
+[[redirects]]
+  from = "/privacy"
+  to = "/privacy.html"
+  status = 200
+
+[[redirects]]
+  from = "/accessibility"
+  to = "/accessibility.html"
+  status = 200

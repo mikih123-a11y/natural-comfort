@@ -234,6 +234,7 @@ footer a:hover{color:var(--ink)}
 <body>
 
 <div id="nc-header" data-cart="1"></div>
+<script src="/site.js" defer></script>
 <script src="/site-header.js"></script>
 
 <main class="wrap">
@@ -511,11 +512,19 @@ fetch('/products/catalog.json').then(r => r.json()).then(d => {
     if (addons) bits.push(`תוספות ₪${addons}`);
     if (sizeAdd) bits.push(`מידה · +₪${sizeAdd}`);
     else if (m.size_note) bits.push(m.size_note);
-    if (base) {
+    /* price_status: quote = מחיר לא מאושר, לא מציגים מספר · from = מחיר פתיחה */
+    const pstat = m.price_status || 'confirmed';
+    if (base && pstat !== 'quote') {
       const p = (pct ? Math.round(base * (1 + pct) / 10) * 10 : base) + addons + sizeAdd;
-      priceTxt = nis(p);
-      priceNum = p;                                   // המספר עצמו — לסל
-      $('#price').innerHTML = nis(p) + (bits.length ? `<small>${bits.join(' · ')}</small>` : '<small>כולל מע״מ</small>');
+      const from = pstat === 'from';
+      priceTxt = (from ? 'החל מ-' : '') + nis(p);
+      priceNum = from ? null : p;                     // מחיר פתיחה לא נכנס לסל כמספר סופי
+      const tail = bits.length ? bits.join(' · ') : (from ? 'מחיר פתיחה · הסופי בשיחת האישור' : 'כולל מע״מ');
+      $('#price').innerHTML = (from ? '<span style="font-size:.52em">החל מ־</span>' : '') + nis(p) + `<small>${tail}</small>`;
+    } else if (pstat === 'quote') {
+      priceTxt = 'מחיר לפי הצעת מחיר';
+      priceNum = null;
+      $('#price').innerHTML = '<span style="font-size:.52em">מחיר לפי הצעת מחיר</span>' + `<small>${bits.length ? bits.join(' · ') : 'נחזור אליכם עם מחיר מדויק'}</small>`;
     } else {
       priceTxt = 'מחיר לפי התאמה';
       priceNum = null;

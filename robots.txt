@@ -1,0 +1,33 @@
+# Natural Comfort — naturalcomfort.co.il
+# עודכן 21.12.2026
+
+User-agent: *
+Allow: /
+Disallow: /cart.html
+Disallow: /checkout.html
+Disallow: /thank-you.html
+Disallow: /myorder.html
+Disallow: /orders.html
+Disallow: /admin
+Disallow: /admin.html
+Disallow: /stats
+Disallow: /forms.html
+Disallow: /api/
+
+# מנועי תשובה — מותר לקרוא ולצטט
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://naturalcomfort.co.il/sitemap.xml

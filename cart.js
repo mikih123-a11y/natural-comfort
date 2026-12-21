@@ -165,11 +165,32 @@
     return 'NC-' + String(d.getFullYear()).slice(2) + p(d.getMonth() + 1) + p(d.getDate()) + '-' + rand;
   }
 
+  /* 21.12.2026 — מה נשמר בדפדפן.
+     ההזמנה המלאה שמורה אצלנו בשרת ונשלפת לפי מספר ההזמנה. בדפדפן נשאר רק מה
+     שצריך כדי להציג ללקוח את מה שהוא הזמין. שם, טלפון ודואר אלקטרוני לא נשמרים
+     כאן בכלל: מחשב ביתי משותף הוא לא מקום לפרטי קשר של לקוחות.
+     הכתובת נשארת על ההזמנה האחרונה בלבד, בשביל הסיכום בדף התודה. */
+  function stripPII(o, keepAddress) {
+    if (!o || typeof o !== 'object') return o;
+    var out = {
+      number:   o.number,
+      date:     o.date,
+      total:    o.total,
+      shipping: o.shipping,
+      measure:  o.measure,
+      items:    o.items,
+      sent:     o.sent
+    };
+    if (keepAddress && o.address) out.address = o.address;
+    return out;
+  }
+
   function saveOrder(order) {
     var list = read(KEY_ORDERS, []);
-    list.unshift(order);
-    write(KEY_ORDERS, list.slice(0, 50));
-    return order;
+    list.unshift(stripPII(order, true));
+    list = list.map(function (o, i) { return stripPII(o, i === 0); });
+    write(KEY_ORDERS, list.slice(0, 10));
+    return order;   // המחזיר מקבל את המלא — דף התודה עדיין צריך אותו בזיכרון
   }
 
   function orders() { return read(KEY_ORDERS, []); }

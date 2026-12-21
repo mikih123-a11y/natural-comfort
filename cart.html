@@ -62,6 +62,34 @@ main.wrap,footer .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
 
 .sum{background:#fff;border:1px solid var(--line);padding:22px;position:sticky;top:112px;align-self:start}
 @media(max-width:860px){.sum{position:static}}
+
+/* מובייל צר: הפריט בטור אחד, הסכומים לא נחתכים (תוקן 21.12.2026) */
+@media(max-width:560px){
+  .item{grid-template-columns:88px 1fr;gap:12px;padding:12px}
+  .item .ph{width:88px;height:88px}
+  .item h3{font-size:19px;line-height:1.25}
+  .cfg{font-size:14.5px}
+  .right{grid-column:1 / -1;flex-direction:row;align-items:center;
+    justify-content:space-between;flex-wrap:wrap;gap:10px;
+    border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
+  .money{font-size:20px;text-align:start}
+  /* השורה "משלוח והרכבה … משולם בבית למרכיב" ירשה nowrap ודחפה את הפריט החוצה */
+  .money small{text-align:start;white-space:normal;line-height:1.45}
+  .row{font-size:15px;gap:10px}
+  .row span:last-child{white-space:nowrap}
+}
+@media(max-width:380px){
+  .item{grid-template-columns:72px 1fr;gap:10px}
+  .item .ph{width:72px;height:72px}
+  .item h3{font-size:18px}
+  .money{font-size:18px}
+  /* מסכים צרים: המחיר בשורה, הכמות וההסרה מתחתיו */
+  .right{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;
+    align-items:center;gap:10px 12px}
+  .money{grid-column:1 / -1}
+  .qty button{width:40px;height:40px}
+  .qty span{width:34px}
+}
 .sum h2{font-family:var(--display);font-size:20px;font-weight:500;margin-bottom:14px}
 .row{display:flex;justify-content:space-between;gap:14px;padding:8px 0;font-size:16px;color:var(--ink-soft)}
 .row span:last-child{color:var(--ink);white-space:nowrap}

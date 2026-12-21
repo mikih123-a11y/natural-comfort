@@ -48,8 +48,9 @@ const rows = Object.entries(pr.items).map(([sku, it]) => {
   const m = cat.models.find((x) => x.id === it.model_id);
   const r = resolve(it);
   return { sku, it, m, r,
-    cur: m ? m.price : null, curStatus: m ? (m.price_status || null) : null,
-    changes: m ? (m.price !== r.price || (m.price_status || null) !== r.status) : false };
+    cur: m ? (m.price ?? null) : null, curStatus: m ? (m.price_status || null) : null,
+    /* ?? null מנרמל חסר מול ריק. בלעדיו דגם ללא מחיר נראה כמשתנה בכל הרצה. */
+    changes: m ? ((m.price ?? null) !== (r.price ?? null) || (m.price_status || null) !== r.status) : false };
 });
 
 const cmd = process.argv[2] || 'report';

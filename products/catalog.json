@@ -413,7 +413,8 @@
    "size": 3,
    "family": "ספריות קודש",
    "delivery_install": 300,
-   "price_status": "quote"
+   "price_status": "quote",
+   "brand_status": "pending"
   },
   {
    "id": "kodesh-4dl-open",

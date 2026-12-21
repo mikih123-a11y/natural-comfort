@@ -19,7 +19,7 @@
   --paper:#FBFAF8; --panel:#EFEBE4; --panel-2:#E4DED3;
   --champagne:#A79A88; --champagne-lt:#C9BFAE;
   --ink:#211F1D; --ink-soft:#3B3733; --ink-mute:#5F584F;
-  --oak:#B8894E; --line:#E2DCD2;
+  --oak:#B8894E; --oak-text:#996a2f; --line:#E2DCD2;
   --display:"Frank Ruhl Libre",Georgia,serif;
   --body:"Assistant",system-ui,sans-serif;
   --ease:cubic-bezier(.22,.61,.36,1);
@@ -45,7 +45,11 @@ main.wrap,footer .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
 .head{margin-bottom:16px}
 .head .price{margin-top:12px}
 @media(max-width:900px){
-  .pd{grid-template-columns:1fr;gap:0}
+  /* 21.12.2026 — תיקון גלישה אופקית (WCAG 1.4.10 Reflow).
+     1fr הוא minmax(auto,1fr), והמינימום auto מונע מהעמודה להתכווץ מתחת
+     לרוחב התוכן. התוצאה הייתה טור 420px בתוך מסך 354px. */
+  .pd{grid-template-columns:minmax(0,1fr);gap:0}
+  .pd>*{min-width:0;max-width:100%}
   .pcol,.ccol{display:contents}
   .head{order:-6;margin-bottom:8px}.shot{order:-5}.thumbs{order:-4}.vizcard{order:-3;margin-bottom:8px}
   /* במובייל כפתורי הרכישה בסוף, אחרי הבחירות, "מה כלול" והמפרט. מי שרק מסתכל לא נדחף להזמין. */
@@ -54,6 +58,9 @@ main.wrap,footer .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
   .acts,.acts .b0,.acts .b2{position:static!important;bottom:auto!important;top:auto!important;box-shadow:none!important;z-index:auto!important}
   body{padding-bottom:0!important}
 }
+
+/* 21.12.2026 — שום מדיה לא דוחפת את הפריסה */
+img,svg,video,canvas{max-width:100%;height:auto}
 
 /* גלריה */
 .shot{position:relative;background:#fff;border:1px solid var(--line);aspect-ratio:1400/1097;max-height:clamp(300px,44vh,470px);overflow:hidden}
@@ -105,7 +112,7 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(28px,2.8vw,36px);l
 .track{position:relative;height:2px;background:var(--line);margin-bottom:16px}
 .slider{position:absolute;top:-1px;height:4px;background:var(--champagne);transition:all .35s var(--ease);inset-inline-start:0}
 .sws{display:flex;gap:14px}
-.sw{display:flex;flex-direction:column;align-items:center;gap:8px;transition:.2s}
+.sw{display:flex;flex-direction:column;align-items:center;gap:8px;transition:.2s;min-width:0;max-width:100%;overflow-wrap:anywhere}
 .sw i{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:block;transition:.25s var(--ease)}
 .sw span{font-size:14px;color:var(--ink-soft);font-weight:400;transition:.2s;white-space:nowrap}
 .sw[aria-pressed=true] i{transform:scale(1.14);border-color:var(--champagne)}
@@ -230,14 +237,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer a:hover{color:var(--ink)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<link rel="stylesheet" href="/a11y.css">
 </head>
 <body>
+<a class="nc-skip" href="#main">דילוג לתוכן הראשי</a>
 
 <div id="nc-header" data-cart="1"></div>
 <script src="/site.js" defer></script>
 <script src="/site-header.js"></script>
 
-<main class="wrap">
+<main id="main" class="wrap">
   <div class="crumb"><a href="/">בית</a><i>·</i><a id="crumb-cat" href="#">—</a><i>·</i><span id="crumb-name">—</span></div>
 
   <div class="pd">
@@ -570,7 +579,7 @@ fetch('/products/catalog.json').then(r => r.json()).then(d => {
     $('#hnds').innerHTML = Array.from({length:11}, (_, k) => {
       const n = k + 1;
       return `<button class="hnd" type="button" data-h="${n}" aria-pressed="false">
-        <img src="/img/handles/handle-${n}.jpg" alt="ידית ${n}" loading="lazy">
+        <img src="/img/handles/handle-${n}.jpg" alt="" loading="lazy">
         <b>ידית ${n}</b></button>`;
     }).join('');
     $('#hnds').onclick = e => {

@@ -49,7 +49,7 @@
     + '.nc-menu a{display:flex;align-items:center;min-height:56px;font-size:18px;color:#211f1d;text-decoration:none;border-bottom:1px solid #eee9e0}'
     + '.nc-menu a[aria-current]{font-weight:700}'
     + '.nc-menu .nc-menu-cats{margin-top:22px}'
-    + '.nc-menu .nc-menu-cats h3{font-size:12px;letter-spacing:.16em;color:#9b8870;font-weight:600;margin:0 0 4px}'
+    + '.nc-menu .nc-menu-cats h3{font-size:12px;letter-spacing:.16em;color:#837058;font-weight:600;margin:0 0 4px}'
     + '.nc-menu .nc-menu-cats a{min-height:50px;font-size:17px}'
     + '.nc-menu .nc-menu-contact{margin-top:18px;display:grid;gap:10px}'
     + '.nc-menu .nc-menu-contact a{border:1px solid #211f1d;justify-content:center;min-height:50px;font-weight:600;border-bottom:1px solid #211f1d}'

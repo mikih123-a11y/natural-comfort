@@ -1,0 +1,83 @@
+/*  נגישות — שכבה משותפת לכל העמודים.
+ *  21.12.2026 · ACCESSIBILITY MASTER 2027
+ *
+ *  הקובץ הזה נטען בכל עמוד, אחרי שאר גיליונות העיצוב, כדי שהכללים
+ *  כאן לא יידרסו. הוא מחזיק רק מה שנוגע לנגישות התשתיתית —
+ *  לא עיצוב ולא צבעי מותג.
+ *
+ *  עיקרון: האתר חייב להיות נגיש גם כשסרגל הנגישות סגור.
+ */
+
+/* ---------- קישור דילוג לתוכן · WCAG 2.4.1 ---------- */
+.nc-skip{
+  position:absolute;
+  inset-inline-start:-9999px;
+  top:0;
+  z-index:10000;
+  display:inline-flex;
+  align-items:center;
+  min-height:48px;
+  padding:14px 22px;
+  background:#1B1917;
+  color:#fff;
+  font:600 16px/1 "Assistant",system-ui,sans-serif;
+  text-decoration:none;
+  border-radius:0 0 4px 0;
+}
+.nc-skip:focus{ inset-inline-start:0 }
+
+/* ---------- אזורי מגע · WCAG 2.5.8 Target Size (Minimum) ----------
+   קישורים המשובצים בתוך משפט פטורים לפי התקן, ולכן לא נוגעים בהם.
+   כאן רק פקדים וקישורי ניווט שעומדים בפני עצמם. */
+.crumb a, .crumb > a,
+.filter,
+.more-btn,
+.footer-mini-logo,
+footer a{
+  display:inline-flex !important;
+  align-items:center;
+  min-height:24px !important;
+  min-width:24px;
+  justify-content:center;
+  padding-block:5px;
+  box-sizing:border-box;
+}
+
+/* תיבות סימון וכפתורי רדיו — 24px במקום ברירת המחדל של הדפדפן */
+input[type=radio],
+input[type=checkbox]{
+  width:24px;
+  height:24px;
+  accent-color:#1B1917;
+}
+
+/* ---------- שימושיות מקלדת ---------- */
+/* לא מסתירים טבעת פוקוס בשום מצב */
+:focus-visible{
+  outline:3px solid #1B1917;
+  outline-offset:2px;
+}
+
+/* ---------- טקסט מוסתר לקוראי מסך בלבד ---------- */
+.vh{
+  position:absolute !important;
+  width:1px; height:1px;
+  padding:0; margin:-1px;
+  overflow:hidden;
+  clip:rect(0 0 0 0);
+  white-space:nowrap;
+  border:0;
+}
+
+/* ---------- העדפת תנועה מופחתת · WCAG 2.3.3 ---------- */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+    scroll-behavior:auto !important;
+  }
+}
+
+/* ---------- אף מדיה לא דוחפת את הפריסה · WCAG 1.4.10 ---------- */
+img,svg,video,canvas{ max-width:100%; height:auto }

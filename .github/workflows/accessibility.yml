@@ -1,0 +1,67 @@
+#  בדיקת נגישות אוטומטית — רצה על כל דחיפה ועל כל Pull Request.
+#  מריצה axe-core מול העמודים המרכזיים ונכשלת אם נמצא כשל WCAG 2.2 AA.
+#  הכל רץ על GitHub Actions בחינם. אין תוסף בתשלום ואין עלות חודשית.
+#
+#  הבדיקה הזו לא מחליפה בדיקה ידנית. היא תופסת רגרסיות, לא הכל.
+#  כשל כאן אומר שמשהו נשבר — לא ש"האתר נגיש" כשהיא עוברת.
+
+name: נגישות
+
+on:
+  push:
+    branches: [main, lab]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  axe:
+    name: axe-core · WCAG 2.2 AA
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: התקנת כלים
+        run: npm install --no-save @axe-core/cli@4 http-server@14
+
+      - name: הפעלת שרת מקומי
+        run: |
+          npx http-server . -p 8080 --silent &
+          npx wait-on http://127.0.0.1:8080/index.html -t 30000 || sleep 5
+
+      - name: סריקת העמודים
+        run: |
+          set -e
+          PAGES=(
+            "/index.html"
+            "/category.html?group=aronot"
+            "/category.html?group=mizronim-zugi"
+            "/product.html?id=kodesh-4dl-eliyahu"
+            "/gallery.html"
+            "/cart.html"
+            "/checkout.html"
+            "/accessibility.html"
+            "/about.html"
+            "/404.html"
+          )
+          FAILED=0
+          for p in "${PAGES[@]}"; do
+            echo "::group::$p"
+            npx axe "http://127.0.0.1:8080$p" \
+              --tags wcag2a,wcag2aa,wcag21a,wcag21aa,wcag22aa \
+              --exit || FAILED=1
+            echo "::endgroup::"
+          done
+          exit $FAILED
+
+      - name: מה לעשות כשזה נכשל
+        if: failure()
+        run: |
+          echo "נמצאו כשלי נגישות. פתחו את הלוג של השלב הקודם —"
+          echo "לכל כשל מופיע הקריטריון, הסלקטור והסיבה."
+          echo "אין לעקוף את הבדיקה הזו בלי לתקן או לתעד החלטה מודעת."

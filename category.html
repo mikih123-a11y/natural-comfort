@@ -18,7 +18,7 @@
 <style>
 :root{
   --paper:#FBFAF8; --panel:#EFEBE4; --champagne:#A79A88; --champagne-lt:#C9BFAE;
-  --ink:#211F1D; --ink-soft:#3B3733; --ink-mute:#5F584F; --oak:#B8894E; --champagne-txt:#8A6E42; --line:#E2DCD2;
+  --ink:#211F1D; --ink-soft:#3B3733; --ink-mute:#5F584F; --oak:#B8894E; --oak-text:#996a2f; --champagne-txt:#8A6E42; --line:#E2DCD2;
   --display:"Frank Ruhl Libre",Georgia,serif; --body:"Assistant",system-ui,sans-serif;
   --ease:cubic-bezier(.22,.61,.36,1);
 }
@@ -60,7 +60,7 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(32px,4.4vw,50px);l
 .fg .chips2 label .n{font-size:13px;opacity:.75}
 /* טווח מחיר: שני סליידרים זה על זה */
 .rng{position:relative;height:44px;margin:4px 6px 0}
-.rng input[type=range]{position:absolute;inset-inline:0;top:14px;width:100%;height:4px;-webkit-appearance:none;appearance:none;background:transparent;pointer-events:none;margin:0}
+.rng input[type=range]{position:absolute;inset-inline:0;top:4px;width:100%;height:24px;-webkit-appearance:none;appearance:none;background:transparent;pointer-events:none;margin:0}
 .rng .bar{position:absolute;inset-inline:0;top:19px;height:4px;background:var(--line);border-radius:2px}
 .rng .fill{position:absolute;top:19px;height:4px;background:var(--ink);border-radius:2px}
 .rng input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--ink);border:3px solid #fff;box-shadow:0 1px 5px #0003;pointer-events:auto;cursor:pointer}
@@ -117,19 +117,21 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(32px,4.4vw,50px);l
 .dots span{font-size:11px;color:var(--ink-soft);font-weight:400;margin-inline-start:4px;align-self:center}
 .empty{grid-column:1/-1;text-align:center;padding:70px 20px;color:var(--ink-mute)}
 .empty b{font-family:var(--display);font-size:20px;font-weight:500;color:var(--ink);display:block;margin-bottom:8px}
-.empty a{color:var(--oak);text-decoration:underline}
+.empty a{color:var(--oak-text);text-decoration:underline}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<link rel="stylesheet" href="/a11y.css">
 </head>
 <body>
+<a class="nc-skip" href="#main">דילוג לתוכן הראשי</a>
 
 <div id="nc-header"></div>
 <script src="/site.js" defer></script>
 <script src="/site-header.js"></script>
 
-<main class="wrap">
+<main id="main" class="wrap">
   <div class="crumb"><a href="/">בית</a><i>·</i><span id="crumb">—</span></div>
   <div class="head"><h1 id="title">—</h1><p id="sub">—</p></div>
 
@@ -221,8 +223,8 @@ fetch('/products/catalog.json').then(r => r.json()).then(d => {
     (skip === 'size' || !F.size.length || F.size.includes(String(sizeOf(m)))) &&
     (skip === 'fin'  || !F.fin.length  || (m.finishes || []).some(f => F.fin.includes(f))) &&
     (skip === 'door' || !F.door.length || F.door.includes((m.identity || {}).door_type || '')) &&
-    (skip === 'price' || (F.min === null || (typeof m.price === 'number' && m.price >= F.min))) &&
-    (skip === 'price' || (F.max === null || (typeof m.price === 'number' && m.price <= F.max)));
+    (skip === 'price' || F.min === null || typeof m.price !== 'number' || m.price >= F.min) &&
+    (skip === 'price' || F.max === null || typeof m.price !== 'number' || m.price <= F.max);
   const countIf = (skip, pred) => mine.filter(m => matchExcept(m, skip) && pred(m)).length;
 
   const DOORS = { sliding: 'דלתות הזזה', hinged: 'דלתות פתיחה' };

@@ -16,7 +16,7 @@
 :root{
   --paper:#FBFAF8; --panel:#EFEBE4;
   --champagne:#A79A88; --ink:#1B1917; --ink-soft:#2C2926; --ink-mute:#514B44;
-  --oak:#B8894E; --line:#E2DCD2;
+  --oak:#B8894E; --oak-text:#996a2f; --line:#E2DCD2;
   --display:"Frank Ruhl Libre",Georgia,serif;
   --body:"Assistant",system-ui,sans-serif;
 }
@@ -51,11 +51,13 @@ footer .wrap{max-width:1080px;margin:0 auto;padding:0 24px;display:flex;justify-
 footer a{min-height:44px;display:inline-flex;align-items:center}
 footer a{text-decoration:none}
 </style>
+<link rel="stylesheet" href="/a11y.css">
 </head>
 <body>
+<a class="nc-skip" href="#main">דילוג לתוכן הראשי</a>
 <div id="nc-header"></div>
 <script src="/site-header.js"></script>
-<main class="wrap">
+<main id="main" class="wrap">
   <div class="head">
     <h1>פרטיות ומחיקת מידע</h1>
     <p>איזה מידע נאסף באתר, למה הוא משמש, כמה זמן הוא נשמר ואיך מבקשים למחוק אותו.</p>

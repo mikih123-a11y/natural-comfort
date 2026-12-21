@@ -12,7 +12,7 @@
 :root{
   --paper:#FBFAF8; --panel:#EFEBE4;
   --champagne:#A79A88; --ink:#211F1D; --ink-soft:#3B3733; --ink-mute:#5F584F;
-  --oak:#B8894E; --line:#E2DCD2; --green:#3F6B4F;
+  --oak:#B8894E; --oak-text:#996a2f; --line:#E2DCD2; --green:#3F6B4F;
   --display:"Frank Ruhl Libre",Georgia,serif;
   --body:"Assistant",system-ui,sans-serif;
 }
@@ -61,15 +61,17 @@ img{max-width:100%;display:block}
 
 footer{border-top:1px solid var(--line);padding:26px 0;font-size:13px;color:var(--ink-mute);text-align:center}
 </style>
+<link rel="stylesheet" href="/a11y.css">
 </head>
 <body>
+<a class="nc-skip" href="#main">דילוג לתוכן הראשי</a>
 
 <header class="top"><div class="wrap">
   <a class="brand" href="/">Natural<span>Comfort</span></a>
   <a class="tel" href="tel:0796622666">079-6622666</a>
 </div></header>
 
-<main class="wrap">
+<main id="main" class="wrap">
   <div class="hero">
     <div class="tick"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div>
     <h1>ההזמנה התקבלה</h1>

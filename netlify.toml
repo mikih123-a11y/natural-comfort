@@ -91,6 +91,14 @@
   status = 404
   force = true
 
+# תיקיית הניהול אינה חלק מהאתר. היא מכילה את מיפוי המחירים מול קניה טובה
+# ואת כלל התוספת, ואסור שתהיה נגישה מהדפדפן.
+[[redirects]]
+  from = "/tools/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
 [[redirects]]
   from = "/package.json"
   to = "/404.html"

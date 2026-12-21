@@ -13,7 +13,7 @@
 .header .logo{text-align:center;font-family:"Frank Ruhl Libre",Georgia,serif;font-size:28px;
         letter-spacing:-1px;color:#1c1916;text-decoration:none}
 .header .logo small{display:block;font:500 9px "Heebo","Assistant",sans-serif;
-        letter-spacing:4px;margin-top:-2px;color:#9b8870}
+        letter-spacing:4px;margin-top:-2px;color:#837058}
 .header .nav{display:flex;gap:30px;font-size:16px}
 .header .nav a{color:#3b3733;text-decoration:none;padding:4px 0;position:relative;white-space:nowrap}
 .header .nav a:hover,.header .nav a[aria-current]{color:#17201d}
@@ -39,3 +39,5 @@
   .header .logo{font-size:19px}
   .header .logo small{display:none}
 }
+
+

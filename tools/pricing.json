@@ -1,0 +1,1162 @@
+{
+ "_doc": "מקור האמת לתמחור Natural Comfort. catalog.json נגזר מכאן בהרצת tools/pricing.mjs apply --confirm בלבד. אין שינוי מחיר אוטומטי. כלל התוספת חל רק על התאמה שאושרה עם מידות, תכולה ואפשרויות.",
+ "version": "2026-12-21",
+ "rule": {
+  "ktl_markup_ils": 200,
+  "note": "מחיר באתר = מחיר קניה טובה + התוספת. חל רק על price_mode=ktl_plus עם match_status=approved."
+ },
+ "items": {
+  "NC-OPAL-2DL-TV-160": {
+   "model_id": "opal-2dl-tv-160",
+   "name": "אופל TV · 2 דלתות הזזה",
+   "brand": "Natural Comfort",
+   "price_mode": "quote",
+   "manual_price": null,
+   "price_is_from": false,
+   "ktl": {
+    "product_id": null,
+    "name": null,
+    "price": null,
+    "url": null,
+    "checked_on": null
+   },
+   "verified": {
+    "dims": false,
+    "contents": false,
+    "options": false,
+    "by": null,
+    "on": null
+   },
+   "match_status": "none",
+   "notes": ""
+  },
+  "NC-KODESH-3DL-A": {
+   "model_id": "kodesh-3dl-a",
+   "name": "ספריית קודש 3 דלתות · דגם A",
+   "brand": "Natural Comfort",
+   "price_mode": "quote",
+   "manual_price": null,
+   "price_is_from": false,
+   "ktl": {
+    "product_id": null,
+    "name": null,
+    "price": null,
+    "url": null,
+    "checked_on": null
+   },
+   "verified": {
+    "dims": false,
+    "contents": false,
+    "options": false,
+    "by": null,
+    "on": null
+   },
+   "match_status": "none",
+   "notes": ""
+  },
+  "NC-KODESH-3DL-B": {
+   "model_id": "kodesh-3dl-b",
+   "name": "ספריית קודש 3 דלתות + מגירות · דגם אליהו",
+   "brand": "Natural Comfort",
+   "price_mode": "quote",
+   "manual_price": null,
+   "price_is_from": false,
+   "ktl": {
+    "product_id": null,
+    "name": null,
+    "price": null,
+    "url": null,
+    "checked_on": null
+   },
+   "verified": {
+    "dims": false,
+    "contents": false,
+    "options": false,
+    "by": null,
+    "on": null
+   },
+   "match_status": "none",
+   "notes": ""
+  },
+  "NC-KODESH-4DL-OPEN": {
+   "model_id": "kodesh-4dl-open",
+   "name": "ספריית קודש 4 דלתות · מדפים פתוחים",
+   "brand": "Natural Comfort",
+   "price_mode": "quote",
+   "manual_price": null,
+   "price_is_from": false,
+   "ktl": {
+    "product_id": null,
+    "name": null,
+    "price": null,
+    "url": null,
+    "checked_on": null
+   },
+   "verified": {
+    "dims": false,
+    "contents": false,
+    "options": false,
+    "by": null,
+    "on": null
+   },
+   "match_status": "none",
+   "notes": ""
+  },
+  "NC-KODESH-6DL-ELIYAHU": {
+   "model_id": "kodesh-6dl-eliyahu",
+   "name": "ספריית קודש 6 דלתות · דגם אליהו",
+   "brand": "Opal Design",
+   "price_mode": "manual",
+   "manual_price": 4699,
+   "price_is_from": true,
+   "ktl": {
+    "product_id": null,
+    "name": null,
+    "price": null,
+    "url": null,
+    "checked_on": null
+   },
+   "verified": {
+    "dims": false,
+    "contents": false,
+    "options": false,
+    "by": null,
+    "on": null
+   },
+   "match_status": "none",
+   "notes": ""
+  },
+  "NC-KODESH-4DL-ELIYAHU": {
+   "model_id": "kodesh-4dl-eliyahu",
+   "name": "ספריית קודש 4 דלתות · דגם אליהו",
+   "brand": "Opal Design",
+   "price_mode": "manual",
+   "manual_price": 3499,
+   "price_is_from": false,
+   "ktl": {
+    "product_id": null,
+    "name": null,
+    "price": null,
+    "url": null,
+    "checked_on": null
+   },
+   "verified": {
+    "dims": false,
+    "contents": false,
+    "options": false,
+    "by": null,
+    "on": null
+   },
+   "match_status": "none",
+   "notes": ""
+  },
+  "NC-KODESH-5DL-TVERIA": {
+   "model_id": "kodesh-5dl-tveria",
+   "name": "ספריית קודש 5 דלתות · דגם טבריה",
+   "brand": "Opal Design",
+   "price_mode": "manual",
+   "manual_price": 3699,
+   "price_is_from": true,
+   "ktl": {
+    "product_id": null,
+    "name": null,
+    "price": null,
+    "url": null,
+    "checked_on": null
+   },
+   "verified": {
+    "dims": false,
+    "contents": false,
+    "options": false,
+    "by": null,
+    "on": null
+   },
+   "match_status": "none",
+   "notes": ""
+  },
+  "NC-DESK-160": {
+   "model_id": "desk-160",
+   "name": "ארון שולחן · 160",
+   "brand": "Natural Comfort",
+   "price_mode": "manual",
+   "manual_price": 2490,
+   "price_is_from": false,
+   "ktl": {
+    "product_id": null,
+    "name": null,
+    "price": null,
+    "url": null,
+    "checked_on": null
+   },
+   "verified": {
+    "dims": false,
+    "contents": false,
+    "options": false,
+    "by": null,
+    "on": null
+   },
+   "match_status": "none",
+   "notes": ""
+  },
+  "NC-AYALON-240": {
+   "model_id": "ayalon-240",
+   "name": "ארון בגדים עם שולחן עבודה · דגם איילון",
+   "brand": "Natural Comfort",
+   "price_mode": "manual",
+   "manual_price": 3499,
+   "price_is_from": false,
+   "ktl": {
+    "product_id": null,
+    "name": null,
+    "price": null,
+    "url": null,
+    "checked_on": null
+   },
+   "verified": {
+    "dims": false,
+    "contents": false,
+    "options": false,
+    "by": null,
+    "on": null
+   },
+   "match_status": "none",
+   "notes": ""
+  },
+  "NC-TOMER-160": {
+   "model_id": "tomer-160",
+   "name": "ארון משולב ספרייה לחדר ילדים ונוער · דגם תומר",
+   "brand": "Natural Comfort",
+   "price_mode": "manual",
+   "manual_price": 2499,
+   "price_is_from": false,
+   "ktl": {
+    "product_id": null,
+    "name": null,
+    "price": null,
+    "url": null,
+    "checked_on": null
+   },
+   "verified": {
+    "dims": false,
+    "contents": false,
+    "options": false,
+    "by": null,
+    "on": null
+   },
+   "match_status": "none",
+   "notes": ""
+  },
+  "NC-ROCKY-240": {
+   "model_id": "rocky-240",
+   "name": "ארון בגדים 2.4 מטר משולב ספרייה · דגם רוקי",
+   "brand": "Natural Comfort",
+   "price_mode": "manual",
+   "manual_price": 3999,
+   "price_is_from": false,
+   "ktl": {
+    "product_id": null,
+    "name": null,
+    "price": null,
+    "url": null,
+    "checked_on": null
+   },
+   "verified": {
+    "dims": false,
+    "contents": false,
+    "options": false,
+    "by": null,
+    "on": null
+   },
+   "match_status": "none",
+   "notes": ""
+  },
+  "NC-SIMPLE3-240": {
+   "model_id": "simple3-240",
+   "name": "סימפל · 3 דלתות הזזה + מראה",
+   "brand": "Natural Comfort",
+   "price_mode": "manual",
+   "manual_price": 2499,
+   "price_is_from": false,
+   "ktl": {
+    "product_id": null,
+    "name": null,
+    "price": null,
+    "url": null,
+    "checked_on": null
+   },
+   "verified": {
+    "dims": false,
+    "contents": false,
+    "options": false,
+    "by": null,
+    "on": null
+   },
+   "match_status": "none",
+   "notes": ""
+  },
+  "NC-SIMPLE3-SHLISH-MIRROR": {
+   "model_id": "simple3-shlish-mirror",
+   "name": "סימפל · 3 דלתות הזזה · שליש מראה",
+   "brand": "Natural Comfort",
+   "price_mode": "manual",
+   "manual_price": 2999,
+   "price_is_from": true,
+   "ktl": {
+    "product_id": null,
+    "name": null,
+    "price": null,
+    "url": null,
+    "checked_on": null
+   },
+   "verified": {
+    "dims": false,
+    "contents": false,
+    "options": false,
+    "by": null,
+    "on": null
+   },
+   "match_status": "none",
+   "notes": ""
+  },
+  "NC-SIMPLE4-320": {
+   "model_id": "simple4-320",
+   "name": "סימפל · 4 דלתות הזזה",
+   "brand": "Natural Comfort",
+   "price_mode": "quote",
+   "manual_price": null,
+   "price_is_from": false,
+   "ktl": {
+    "product_id": null,
+    "name": null,
+    "price": null,
+    "url": null,
+    "checked_on": null
+   },
+   "verified": {
+    "dims": false,
+    "contents": false,
+    "options": false,
+    "by": null,
+    "on": null
+   },
+   "match_status": "none",
+   "notes": ""
+  },
+  "NC-KOREN": {
+   "model_id": "koren",
+   "name": "ספריית קורן · ילדים",
+   "brand": "Natural Comfort",
+   "price_mode": "manual",
+   "manual_price": 2199,
+   "price_is_from": false,
+   "ktl": {
+    "product_id": null,
+    "name": null,
+    "price": null,
+    "url": null,
+    "checked_on": null
+   },
+   "verified": {
+    "dims": false,
+    "contents": false,
+    "options": false,
+    "by": null,
+    "on": null
+   },
+   "match_status": "none",
+   "notes": ""
+  },
+  "NC-PIPA": {
+   "model_id": "pipa",
+   "name": "ספריית פיפא · ילדים",
+   "brand": "Natural Comfort",
+   "price_mode": "manual",
+   "manual_price": 1999,
+   "price_is_from": false,
+   "ktl": {
+    "product_id": null,
+    "name": null,
+    "price": null,
+    "url": null,
+    "checked_on": null
+   },
+   "verified": {
+    "dims": false,
+    "contents": false,
+    "options": false,
+    "by": null,
+    "on": null
+   },
+   "match_status": "none",
+   "notes": ""
+  },
+  "NC-NIRA-120": {
+   "model_id": "nira-120",
+   "name": "מיטת נירה · 120",
+   "brand": "Natural Comfort",
+   "price_mode": "manual",
+   "manual_price": 1199,
+   "price_is_from": true,
+   "ktl": {
+    "product_id": null,
+    "name": null,
+    "price": null,
+    "url": null,
+    "checked_on": null
+   },
+   "verified": {
+    "dims": false,
+    "contents": false,
+    "options": false,
+    "by": null,
+    "on": null
+   },
+   "match_status": "none",
+   "notes": ""
+  },
+  "NC-SIMPLE2-MIRROR": {
+   "model_id": "simple2-mirror",
+   "name": "סימפל · 2 דלתות הזזה + מראה",
+   "brand": "Natural Comfort",
+   "price_mode": "manual",
+   "manual_price": 2199,
+   "price_is_from": false,
+   "ktl": {
+    "product_id": null,
+    "name": null,
+    "price": null,
+    "url": null,
+    "checked_on": null
+   },
+   "verified": {
+    "dims": false,
+    "contents": false,
+    "options": false,
+    "by": null,
+    "on": null
+   },
+   "match_status": "none",
+   "notes": ""
+  },
+  "NC-MITA-PASIM": {
+   "model_id": "mita-pasim",
+   "name": "מיטת נוער 120 · פסים",
+   "brand": "Natural Comfort",
+   "price_mode": "manual",
+   "manual_price": 2999,
+   "price_is_from": false,
+   "ktl": {
+    "product_id": null,
+    "name": null,
+    "price": null,
+    "url": null,
+    "checked_on": null
+   },
+   "verified": {
+    "dims": false,
+    "contents": false,
+    "options": false,
+    "by": null,
+    "on": null
+   },
+   "match_status": "none",
+   "notes": ""
+  },
+  "NC-MITA-HARIZIM": {
+   "model_id": "mita-harizim",
+   "name": "מיטת נוער 120 · חריצים",
+   "brand": "Natural Comfort",
+   "price_mode": "manual",
+   "manual_price": 2999,
+   "price_is_from": false,
+   "ktl": {
+    "product_id": null,
+    "name": null,
+    "price": null,
+    "url": null,
+    "checked_on": null
+   },
+   "verified": {
+    "dims": false,
+    "contents": false,
+    "options": false,
+    "by": null,
+    "on": null
+   },
+   "match_status": "none",
+   "notes": ""
+  },
+  "NC-MITA-MISGERET": {
+   "model_id": "mita-misgeret",
+   "name": "מיטת נוער 120 · מסגרת",
+   "brand": "Natural Comfort",
+   "price_mode": "manual",
+   "manual_price": 2999,
+   "price_is_from": false,
+   "ktl": {
+    "product_id": null,
+    "name": null,
+    "price": null,
+    "url": null,
+    "checked_on": null
+   },
+   "verified": {
+    "dims": false,
+    "contents": false,
+    "options": false,
+    "by": null,
+    "on": null
+   },
+   "match_status": "none",
+   "notes": ""
+  },
+  "NC-MITA-ANAN": {
+   "model_id": "mita-anan",
+   "name": "מיטת נוער 120 · ענן",
+   "brand": "Natural Comfort",
+   "price_mode": "manual",
+   "manual_price": 2999,
+   "price_is_from": false,
+   "ktl": {
+    "product_id": null,
+    "name": null,
+    "price": null,
+    "url": null,
+    "checked_on": null
+   },
+   "verified": {
+    "dims": false,
+    "contents": false,
+    "options": false,
+    "by": null,
+    "on": null
+   },
+   "match_status": "none",
+   "notes": ""
+  },
+  "NC-BUNK-PASIM": {
+   "model_id": "bunk-pasim",
+   "name": "מיטת קומותיים · פסים",
+   "brand": "Natural Comfort",
+   "price_mode": "manual",
+   "manual_price": 4499,
+   "price_is_from": false,
+   "ktl": {
+    "product_id": null,
+    "name": null,
+    "price": null,
+    "url": null,
+    "checked_on": null
+   },
+   "verified": {
+    "dims": false,
+    "contents": false,
+    "options": false,
+    "by": null,
+    "on": null
+   },
+   "match_status": "none",
+   "notes": ""
+  },
+  "NC-BUNK-MISGERET": {
+   "model_id": "bunk-misgeret",
+   "name": "מיטת קומותיים · מסגרת",
+   "brand": "Natural Comfort",
+   "price_mode": "manual",
+   "manual_price": 4499,
+   "price_is_from": false,
+   "ktl": {
+    "product_id": null,
+    "name": null,
+    "price": null,
+    "url": null,
+    "checked_on": null
+   },
+   "verified": {
+    "dims": false,
+    "contents": false,
+    "options": false,
+    "by": null,
+    "on": null
+   },
+   "match_status": "none",
+   "notes": ""
+  },
+  "NC-BUNK-SULAM": {
+   "model_id": "bunk-sulam",
+   "name": "מיטת קומותיים · סולם ישר",
+   "brand": "Natural Comfort",
+   "price_mode": "manual",
+   "manual_price": 4499,
+   "price_is_from": false,
+   "ktl": {
+    "product_id": null,
+    "name": null,
+    "price": null,
+    "url": null,
+    "checked_on": null
+   },
+   "verified": {
+    "dims": false,
+    "contents": false,
+    "options": false,
+    "by": null,
+    "on": null
+   },
+   "match_status": "none",
+   "notes": ""
+  },
+  "NC-SIMPLE2-160": {
+   "model_id": "simple2-160",
+   "name": "סימפל · 2 דלתות הזזה",
+   "brand": "Natural Comfort",
+   "price_mode": "manual",
+   "manual_price": 1999,
+   "price_is_from": false,
+   "ktl": {
+    "product_id": null,
+    "name": null,
+    "price": null,
+    "url": null,
+    "checked_on": null
+   },
+   "verified": {
+    "dims": false,
+    "contents": false,
+    "options": false,
+    "by": null,
+    "on": null
+   },
+   "match_status": "none",
+   "notes": ""
+  },
+  "NC-BED-ZUGIT-140": {
+   "model_id": "bed-zugit-140",
+   "name": "מיטה זוגית מרופדת · 140",
+   "brand": "Natural Comfort",
+   "price_mode": "manual",
+   "manual_price": 1999,
+   "price_is_from": true,
+   "ktl": {
+    "product_id": null,
+    "name": null,
+    "price": null,
+    "url": null,
+    "checked_on": null
+   },
+   "verified": {
+    "dims": false,
+    "contents": false,
+    "options": false,
+    "by": null,
+    "on": null
+   },
+   "match_status": "none",
+   "notes": ""
+  },
+  "NC-BED-SHOKOLAD-140": {
+   "model_id": "bed-shokolad-140",
+   "name": "מיטה זוגית · שוקולד",
+   "brand": "Natural Comfort",
+   "price_mode": "manual",
+   "manual_price": 1999,
+   "price_is_from": true,
+   "ktl": {
+    "product_id": null,
+    "name": null,
+    "price": null,
+    "url": null,
+    "checked_on": null
+   },
+   "verified": {
+    "dims": false,
+    "contents": false,
+    "options": false,
+    "by": null,
+    "on": null
+   },
+   "match_status": "none",
+   "notes": ""
+  },
+  "NC-BED-HERODS-140": {
+   "model_id": "bed-herods-140",
+   "name": "מיטה זוגית · הרודס",
+   "brand": "Natural Comfort",
+   "price_mode": "manual",
+   "manual_price": 2499,
+   "price_is_from": true,
+   "ktl": {
+    "product_id": null,
+    "name": null,
+    "price": null,
+    "url": null,
+    "checked_on": null
+   },
+   "verified": {
+    "dims": false,
+    "contents": false,
+    "options": false,
+    "by": null,
+    "on": null
+   },
+   "match_status": "none",
+   "notes": ""
+  },
+  "NC-BED-MITA1-140": {
+   "model_id": "bed-mita1-140",
+   "name": "מיטה זוגית מרופדת · דגם 1",
+   "brand": "Natural Comfort",
+   "price_mode": "manual",
+   "manual_price": 1999,
+   "price_is_from": true,
+   "ktl": {
+    "product_id": null,
+    "name": null,
+    "price": null,
+    "url": null,
+    "checked_on": null
+   },
+   "verified": {
+    "dims": false,
+    "contents": false,
+    "options": false,
+    "by": null,
+    "on": null
+   },
+   "match_status": "none",
+   "notes": ""
+  },
+  "NC-BED-CLOUD-140": {
+   "model_id": "bed-cloud-140",
+   "name": "מיטה זוגית · קלאוד",
+   "brand": "Natural Comfort",
+   "price_mode": "manual",
+   "manual_price": 3499,
+   "price_is_from": true,
+   "ktl": {
+    "product_id": null,
+    "name": null,
+    "price": null,
+    "url": null,
+    "checked_on": null
+   },
+   "verified": {
+    "dims": false,
+    "contents": false,
+    "options": false,
+    "by": null,
+    "on": null
+   },
+   "match_status": "none",
+   "notes": ""
+  },
+  "NC-BED-RAFAEL-140": {
+   "model_id": "bed-rafael-140",
+   "name": "מיטה זוגית · רפאל",
+   "brand": "Natural Comfort",
+   "price_mode": "manual",
+   "manual_price": 1999,
+   "price_is_from": true,
+   "ktl": {
+    "product_id": null,
+    "name": null,
+    "price": null,
+    "url": null,
+    "checked_on": null
+   },
+   "verified": {
+    "dims": false,
+    "contents": false,
+    "options": false,
+    "by": null,
+    "on": null
+   },
+   "match_status": "none",
+   "notes": ""
+  },
+  "NC-BED-FINGERS-HAFRADA": {
+   "model_id": "bed-fingers-hafrada",
+   "name": "מיטת הפרדה · פינגרס",
+   "brand": "Natural Comfort",
+   "price_mode": "manual",
+   "manual_price": 1999,
+   "price_is_from": true,
+   "ktl": {
+    "product_id": null,
+    "name": null,
+    "price": null,
+    "url": null,
+    "checked_on": null
+   },
+   "verified": {
+    "dims": false,
+    "contents": false,
+    "options": false,
+    "by": null,
+    "on": null
+   },
+   "match_status": "none",
+   "notes": ""
+  },
+  "NC-MITA-OPAL": {
+   "model_id": "mita-opal",
+   "name": "מיטת ילדים · דגם אופל",
+   "brand": "Natural Comfort",
+   "price_mode": "manual",
+   "manual_price": 1699,
+   "price_is_from": false,
+   "ktl": {
+    "product_id": null,
+    "name": null,
+    "price": null,
+    "url": null,
+    "checked_on": null
+   },
+   "verified": {
+    "dims": false,
+    "contents": false,
+    "options": false,
+    "by": null,
+    "on": null
+   },
+   "match_status": "none",
+   "notes": ""
+  },
+  "NC-MIZRON-PLAZA": {
+   "model_id": "mizron-plaza",
+   "name": "מזרן זוגי אורתופדי · דגם פלאזה Plaza",
+   "brand": "Natural Comfort",
+   "price_mode": "manual",
+   "manual_price": 999,
+   "price_is_from": false,
+   "ktl": {
+    "product_id": null,
+    "name": null,
+    "price": null,
+    "url": null,
+    "checked_on": null
+   },
+   "verified": {
+    "dims": false,
+    "contents": false,
+    "options": false,
+    "by": null,
+    "on": null
+   },
+   "match_status": "none",
+   "notes": ""
+  },
+  "NC-MIZRON-REGENCY": {
+   "model_id": "mizron-regency",
+   "name": "מזרן זוגי ללא קפיצים · דגם רג׳נסי Regency",
+   "brand": "Natural Comfort",
+   "price_mode": "manual",
+   "manual_price": 1699,
+   "price_is_from": false,
+   "ktl": {
+    "product_id": null,
+    "name": null,
+    "price": null,
+    "url": null,
+    "checked_on": null
+   },
+   "verified": {
+    "dims": false,
+    "contents": false,
+    "options": false,
+    "by": null,
+    "on": null
+   },
+   "match_status": "none",
+   "notes": ""
+  },
+  "NC-MIZRON-RENAISSANCE": {
+   "model_id": "mizron-renaissance",
+   "name": "מזרן זוגי · דגם רנסנס Renaissance",
+   "brand": "Natural Comfort",
+   "price_mode": "manual",
+   "manual_price": 1799,
+   "price_is_from": false,
+   "ktl": {
+    "product_id": null,
+    "name": null,
+    "price": null,
+    "url": null,
+    "checked_on": null
+   },
+   "verified": {
+    "dims": false,
+    "contents": false,
+    "options": false,
+    "by": null,
+    "on": null
+   },
+   "match_status": "none",
+   "notes": ""
+  },
+  "NC-MIZRON-HOLIDAY": {
+   "model_id": "mizron-holiday",
+   "name": "מזרן זוגי ללא קפיצים · דגם הולידיי",
+   "brand": "Natural Comfort",
+   "price_mode": "manual",
+   "manual_price": 1899,
+   "price_is_from": false,
+   "ktl": {
+    "product_id": null,
+    "name": null,
+    "price": null,
+    "url": null,
+    "checked_on": null
+   },
+   "verified": {
+    "dims": false,
+    "contents": false,
+    "options": false,
+    "by": null,
+    "on": null
+   },
+   "match_status": "none",
+   "notes": ""
+  },
+  "NC-MIZRON-MARRIOTT": {
+   "model_id": "mizron-marriott",
+   "name": "מזרן זוגי ללא קפיצים עם ויסקו · דגם מריוט Marriott",
+   "brand": "Natural Comfort",
+   "price_mode": "manual",
+   "manual_price": 1999,
+   "price_is_from": false,
+   "ktl": {
+    "product_id": null,
+    "name": null,
+    "price": null,
+    "url": null,
+    "checked_on": null
+   },
+   "verified": {
+    "dims": false,
+    "contents": false,
+    "options": false,
+    "by": null,
+    "on": null
+   },
+   "match_status": "none",
+   "notes": ""
+  },
+  "NC-MIZRON-LEONARDO": {
+   "model_id": "mizron-leonardo",
+   "name": "מזרן זוגי ללא קפיצים עם ויסקו · דגם לאונרדו Leonardo",
+   "brand": "Natural Comfort",
+   "price_mode": "manual",
+   "manual_price": 3299,
+   "price_is_from": false,
+   "ktl": {
+    "product_id": null,
+    "name": null,
+    "price": null,
+    "url": null,
+    "checked_on": null
+   },
+   "verified": {
+    "dims": false,
+    "contents": false,
+    "options": false,
+    "by": null,
+    "on": null
+   },
+   "match_status": "none",
+   "notes": ""
+  },
+  "NC-MIZRON-GRAND": {
+   "model_id": "mizron-grand",
+   "name": "מזרן זוגי יוקרתי ללא קפיצים עם ויסקו · דגם גרנד Grand",
+   "brand": "Natural Comfort",
+   "price_mode": "manual",
+   "manual_price": 3499,
+   "price_is_from": false,
+   "ktl": {
+    "product_id": null,
+    "name": null,
+    "price": null,
+    "url": null,
+    "checked_on": null
+   },
+   "verified": {
+    "dims": false,
+    "contents": false,
+    "options": false,
+    "by": null,
+    "on": null
+   },
+   "match_status": "none",
+   "notes": ""
+  },
+  "NC-MIZRON-YAHID-PLAZA": {
+   "model_id": "mizron-yahid-plaza",
+   "name": "מזרן יחיד אורתופדי · דגם פלאזה Plaza",
+   "brand": "Natural Comfort",
+   "price_mode": "manual",
+   "manual_price": 599,
+   "price_is_from": false,
+   "ktl": {
+    "product_id": null,
+    "name": null,
+    "price": null,
+    "url": null,
+    "checked_on": null
+   },
+   "verified": {
+    "dims": false,
+    "contents": false,
+    "options": false,
+    "by": null,
+    "on": null
+   },
+   "match_status": "none",
+   "notes": ""
+  },
+  "NC-MIZRON-YAHID-REGENCY": {
+   "model_id": "mizron-yahid-regency",
+   "name": "מזרן יחיד ללא קפיצים · דגם רג׳נסי Regency",
+   "brand": "Natural Comfort",
+   "price_mode": "manual",
+   "manual_price": 999,
+   "price_is_from": false,
+   "ktl": {
+    "product_id": null,
+    "name": null,
+    "price": null,
+    "url": null,
+    "checked_on": null
+   },
+   "verified": {
+    "dims": false,
+    "contents": false,
+    "options": false,
+    "by": null,
+    "on": null
+   },
+   "match_status": "none",
+   "notes": ""
+  },
+  "NC-MIZRON-YAHID-HOLIDAY": {
+   "model_id": "mizron-yahid-holiday",
+   "name": "מזרן יחיד ללא קפיצים · דגם הולידיי",
+   "brand": "Natural Comfort",
+   "price_mode": "manual",
+   "manual_price": 1199,
+   "price_is_from": false,
+   "ktl": {
+    "product_id": null,
+    "name": null,
+    "price": null,
+    "url": null,
+    "checked_on": null
+   },
+   "verified": {
+    "dims": false,
+    "contents": false,
+    "options": false,
+    "by": null,
+    "on": null
+   },
+   "match_status": "none",
+   "notes": ""
+  },
+  "NC-MIZRON-YAHID-LEONARDO": {
+   "model_id": "mizron-yahid-leonardo",
+   "name": "מזרן יחיד ללא קפיצים עם ויסקו פנימי · דגם לאונרדו Leonardo",
+   "brand": "Natural Comfort",
+   "price_mode": "manual",
+   "manual_price": 1299,
+   "price_is_from": false,
+   "ktl": {
+    "product_id": null,
+    "name": null,
+    "price": null,
+    "url": null,
+    "checked_on": null
+   },
+   "verified": {
+    "dims": false,
+    "contents": false,
+    "options": false,
+    "by": null,
+    "on": null
+   },
+   "match_status": "none",
+   "notes": ""
+  },
+  "NC-MIZRON-YAHID-MARRIOTT": {
+   "model_id": "mizron-yahid-marriott",
+   "name": "מזרן יחיד ללא קפיצים עם שכבת ויסקו · דגם מריוט Marriott",
+   "brand": "Natural Comfort",
+   "price_mode": "manual",
+   "manual_price": 1399,
+   "price_is_from": false,
+   "ktl": {
+    "product_id": null,
+    "name": null,
+    "price": null,
+    "url": null,
+    "checked_on": null
+   },
+   "verified": {
+    "dims": false,
+    "contents": false,
+    "options": false,
+    "by": null,
+    "on": null
+   },
+   "match_status": "none",
+   "notes": ""
+  },
+  "NC-MIZRON-YAHID-RENAISSANCE": {
+   "model_id": "mizron-yahid-renaissance",
+   "name": "מזרן יחיד עם שכבת ויסקו · דגם רנסנס Renaissance",
+   "brand": "Natural Comfort",
+   "price_mode": "manual",
+   "manual_price": 1499,
+   "price_is_from": false,
+   "ktl": {
+    "product_id": null,
+    "name": null,
+    "price": null,
+    "url": null,
+    "checked_on": null
+   },
+   "verified": {
+    "dims": false,
+    "contents": false,
+    "options": false,
+    "by": null,
+    "on": null
+   },
+   "match_status": "none",
+   "notes": ""
+  },
+  "NC-MIZRON-YAHID-GRAND": {
+   "model_id": "mizron-yahid-grand",
+   "name": "מזרן יחיד מפיץ ריח · ללא קפיצים עם שכבת ויסקו עבה · דגם גרנד Grand",
+   "brand": "Natural Comfort",
+   "price_mode": "manual",
+   "manual_price": 2499,
+   "price_is_from": false,
+   "ktl": {
+    "product_id": null,
+    "name": null,
+    "price": null,
+    "url": null,
+    "checked_on": null
+   },
+   "verified": {
+    "dims": false,
+    "contents": false,
+    "options": false,
+    "by": null,
+    "on": null
+   },
+   "match_status": "none",
+   "notes": ""
+  }
+ }
+}

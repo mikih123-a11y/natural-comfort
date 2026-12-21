@@ -315,7 +315,7 @@ const okMail  = m => /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(m);
 
 $('#send').addEventListener('click', async () => {
   clr();
-  ['f-first','f-last','f-phone','f-email','f-city','f-street'].forEach(i=>{ $('#'+i).classList.remove('bad'); $('#'+i).removeAttribute('aria-invalid'); });
+  ['f-first','f-last','f-phone','f-email','f-city','f-street','f-resp','f-terms'].forEach(i=>{ const e=$('#'+i); if(e){ e.classList.remove('bad'); e.removeAttribute('aria-invalid'); } });
   const bad = id => { $('#'+id).classList.add('bad'); $('#'+id).setAttribute('aria-invalid','true'); $('#'+id).focus(); };
 
   const v = id => $('#'+id).value.trim();
@@ -325,9 +325,16 @@ $('#send').addEventListener('click', async () => {
   if(!okMail(v('f-email'))){ bad('f-email'); return err('כתובת אימייל לא תקינה.'); }
   if(!v('f-city')){ bad('f-city'); return err('צריך למלא עיר.'); }
   if(!v('f-street')){ bad('f-street'); return err('צריך למלא רחוב ומספר.'); }
-  if(selfMeasure() && !$('#f-resp').checked)
+  /* 21.12.2026 — תיבות הסימון קיבלו את אותו טיפול כמו שדות הטקסט:
+     סימון aria-invalid ומעבר פוקוס, ולא רק הודעה. */
+  if(selfMeasure() && !$('#f-resp').checked){
+    bad('f-resp');
     return err('כדי להזמין לפי מידות שלכם צריך לאשר שהמידות נכונות ובאחריותכם.');
-  if(!$('#f-terms').checked) return err('צריך לאשר את התקנון כדי לשלוח.');
+  }
+  if(!$('#f-terms').checked){
+    bad('f-terms');
+    return err('צריך לאשר את התקנון כדי לשלוח.');
+  }
 
   const btn = $('#send');
   btn.disabled = true; btn.textContent = 'שולחים…';

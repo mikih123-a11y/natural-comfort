@@ -17,7 +17,7 @@
 <style>
 :root{
   --paper:#FBFAF8; --panel:#EFEBE4; --champagne:#A79A88; --champagne-lt:#C9BFAE;
-  --ink:#211F1D; --ink-soft:#3B3733; --ink-mute:#5F584F; --oak:#B8894E; --champagne-txt:#8A6E42; --line:#E2DCD2;
+  --ink:#211F1D; --ink-soft:#3B3733; --ink-mute:#5F584F; --oak:#B8894E; --oak-text:#996a2f; --champagne-txt:#8A6E42; --line:#E2DCD2;
   --display:"Frank Ruhl Libre",Georgia,serif; --body:"Assistant",system-ui,sans-serif;
   --ease:cubic-bezier(.22,.61,.36,1);
 }
@@ -82,7 +82,7 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(32px,4.4vw,50px);l
 .card small{display:block;font-size:14.5px;color:var(--ink-soft);font-weight:400;margin-top:4px}
 
 .note{border-top:1px solid var(--line);padding:26px 0 70px;font-size:15.5px;color:var(--ink-soft);font-weight:400;max-width:680px}
-.note a{color:var(--oak);text-decoration:underline}
+.note a{color:var(--oak-text);text-decoration:underline}
 .empty{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--ink-soft)}
 
 .lb{position:fixed;inset:0;z-index:200;background:rgba(20,19,18,.94);display:none;align-items:center;justify-content:center;padding:32px;cursor:zoom-out}
@@ -93,14 +93,16 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(32px,4.4vw,50px);l
 
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<link rel="stylesheet" href="/a11y.css">
 </head>
 <body>
+<a class="nc-skip" href="#main">דילוג לתוכן הראשי</a>
 
 <div id="nc-header"></div>
 <script src="/site.js" defer></script>
 <script src="/site-header.js"></script>
 
-<main class="wrap">
+<main id="main" class="wrap">
   <div class="crumb"><a href="/">בית</a><i>·</i><span>גלריית עבודות</span></div>
 
   <div class="head">

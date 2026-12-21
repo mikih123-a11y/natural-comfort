@@ -13,7 +13,7 @@
 :root{
   --paper:#FBFAF8; --panel:#EFEBE4;
   --champagne:#A79A88; --ink:#211F1D; --ink-soft:#3B3733; --ink-mute:#5F584F;
-  --oak:#B8894E; --champagne-txt:#8A6E42; --line:#E2DCD2;
+  --oak:#B8894E; --oak-text:#996a2f; --champagne-txt:#8A6E42; --line:#E2DCD2;
   --display:"Frank Ruhl Libre",Georgia,serif;
   --body:"Assistant",system-ui,sans-serif;
 }
@@ -92,15 +92,17 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:15px;color:var(
 footer .wrap{max-width:1080px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer a{text-decoration:none}
 </style>
+<link rel="stylesheet" href="/a11y.css">
 </head>
 <body>
+<a class="nc-skip" href="#main">דילוג לתוכן הראשי</a>
 <header class="top"><div class="wrap">
   <a class="brand" href="/">Natural<span>Comfort</span></a>
   <a class="back" href="/">חזרה לאתר</a>
   <a class="tel" href="tel:0796622666">079-6622666</a>
 </div></header>
 
-<main class="wrap">
+<main id="main" class="wrap">
   <div class="head">
     <h1>מעקב הזמנה</h1>
     <p>מזינים את מספר ההזמנה ואת הטלפון שנמסר בה. בלי הרשמה ובלי סיסמה.</p>

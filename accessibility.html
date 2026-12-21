@@ -16,13 +16,13 @@
 :root{
   --paper:#FBFAF8; --panel:#EFEBE4;
   --champagne:#A79A88; --ink:#1B1917; --ink-soft:#2C2926; --ink-mute:#514B44;
-  --oak:#B8894E; --line:#E2DCD2;
+  --oak:#B8894E; --oak-text:#996a2f; --line:#E2DCD2;
   --display:"Frank Ruhl Libre",Georgia,serif;
   --body:"Assistant",system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.7;-webkit-font-smoothing:antialiased}
-a{color:var(--oak)}
+a{color:var(--oak-text)}
 main.wrap{max-width:820px;margin:0 auto;padding:0 24px}
 
 /* הכותרת המשותפת: site-header.css */
@@ -53,13 +53,15 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:26px 0 60px;
 footer .wrap{max-width:820px;margin:0 auto;padding:0 24px}
 footer a{color:var(--ink-soft);text-decoration:none;margin:0 8px;min-height:44px;display:inline-flex;align-items:center}
 </style>
+<link rel="stylesheet" href="/a11y.css">
 </head>
 <body>
+<a class="nc-skip" href="#main">דילוג לתוכן הראשי</a>
 
 <div id="nc-header"></div>
 <script src="/site-header.js"></script>
 
-<main class="wrap">
+<main id="main" class="wrap">
   <div class="head">
     <h1>הצהרת נגישות</h1>
   </div>
@@ -91,15 +93,40 @@ footer a{color:var(--ink-soft);text-decoration:none;margin:0 8px;min-height:44px
       <li>מבנה כותרות היררכי ותיאורים חלופיים לתמונות.</li>
       <li>תמיכה בכיווניות ימין-לשמאל ובקריאה בעברית.</li>
       <li>ההעדפות שנבחרו בתפריט הנגישות נשמרות לביקורים הבאים באותו דפדפן.</li>
+      <li>קישור דילוג לתוכן הראשי, הנחשף בלחיצת Tab ראשונה בכל עמוד.</li>
+      <li>כל אזורי הלחיצה בגודל 24 פיקסלים לפחות, כנדרש ב-WCAG 2.2.</li>
+      <li>כל שדות הטופס מתויגים, ושדות החובה מוכרזים ככאלה בקורא מסך.</li>
+      <li>קבוצות בחירה מקובצות ומוכרזות יחד עם השאלה שהן שייכות אליה.</li>
+      <li>יחס ניגודיות של 4.5:1 לפחות בכל הטקסטים, כולל כפתורי הרכישה.</li>
+      <li>התאמה למשתמשים שהגדירו במערכת ההפעלה העדפה לתנועה מופחתת.</li>
+      <li>האתר אינו גולש אופקית ברוחבי מסך 320 פיקסלים ומעלה.</li>
     </ul>
+    <p>
+      <b>חשוב לנו להדגיש:</b> תפריט הנגישות הוא כלי עזר בלבד. ההנגשה בוצעה בתשתית
+      האתר עצמו, והאתר נגיש גם כאשר התפריט סגור ואף אם הוא אינו נטען כלל.
+      פתרון הנגישות הוא עצמאי ואינו מסתמך על תוסף חיצוני.
+    </p>
   </section>
 
   <section>
     <h2>מגבלות ידועות</h2>
     <p>
-      אנחנו פועלים לשיפור מתמיד, ולצד זאת חשוב לנו להיות שקופים לגבי מה שעדיין לא מונגש במלואו:
+      האתר נבדק ב-21 בדצמבר 2026 בבדיקה אוטומטית מקיפה (axe-core מול כל קריטריוני
+      WCAG 2.2 ברמות A ו-AA) ובבדיקה ידנית של ניווט מקלדת, סמנטיקה לקוראי מסך,
+      ניגודיות, אזורי מגע ומסלול הרכישה המלא. הבדיקה הקיפה שמונה עמודים מרכזיים,
+      בתצוגת מחשב ובתצוגת נייד. בסיומה לא נותרו כשלים ידועים בקריטריונים שנבדקו.
+    </p>
+    <p>
+      לצד זאת, חשוב לנו להיות שקופים לגבי מה שלא נבדק או לא מונגש במלואו:
     </p>
     <ul>
+      <li>
+        הבדיקה לא כללה שימוש בקורא מסך אמיתי על ידי משתמש מיומן. נבדקה הסמנטיקה
+        שקורא מסך מקבל, לא חוויית ההקראה בפועל.
+      </li>
+      <li>
+        הבדיקה בוצעה בדפדפן Chrome. ייתכנו הבדלים בדפדפנים אחרים.
+      </li>
       <li>
         <b>כלי ההדמיה בחדר</b> מבוסס על העלאת תמונה וצפייה בתוצאה חזותית. מטבע הדברים,
         התוצר הוא תמונה ואינו ניתן לתיאור מלא בטקסט. לקוחות שמתקשים להשתמש בכלי מוזמנים

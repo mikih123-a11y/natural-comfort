@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ארון שולחן 160 בחדר תלת-ממדי | Natural Comfort</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#F7F4EE;--ink:#1F2E2D;--accent:#B5452D;--teal:#2F6F6B;--line:#DDD6C9}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#d9d2c6;color:var(--ink);font:400 16px/1.5 Heebo,Arial,sans-serif}
+button,a{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#view{position:fixed;inset:0 0 auto;height:100%;touch-action:none;cursor:grab}#view.drag{cursor:grabbing}#view canvas{display:block;outline-offset:-4px}
+.panel{position:fixed;background:var(--bg)}
+#logo{top:0;right:0;padding:14px 20px}#logo img{display:block;height:38px}
+#opts{top:0;left:0;display:flex}#opts button{min-height:52px;padding:0 18px;font-weight:500;border-inline-start:1px solid var(--line)}
+#opts button:first-child{border:0}#opts button[aria-pressed=true]{background:var(--teal);color:#fff}
+#info{right:20px;bottom:20px;width:368px;padding:20px 22px 0}
+#info h1{font-size:23px;line-height:1.25;font-weight:600;margin:0 0 6px}#info p{margin:0 0 12px}
+#info dl{display:grid;grid-template-columns:auto 1fr;gap:2px 16px;margin:0 0 14px;font-size:15px}#info dt{font-weight:500}#info dd{margin:0}
+#links{display:flex;flex-wrap:wrap;gap:4px 20px;margin-bottom:10px}#links a{min-height:36px;display:inline-flex;align-items:center;text-underline-offset:4px;font-weight:500}#links a:first-child{color:var(--accent)}
+#tour{display:flex;margin:0 -22px;border-top:1px solid var(--line)}#tour button{min-height:52px;flex:1;font-weight:500}#tour button+button{border-inline-start:1px solid var(--line)}#play{flex:1.7!important;background:var(--teal);color:#fff}
+#fin{left:20px;bottom:20px;width:332px;padding:16px 18px}
+.tabs{display:flex;border-bottom:1px solid var(--line);margin-bottom:12px}.tabs button{flex:1;min-height:44px;font-size:15px}.tabs button[aria-selected=true]{font-weight:600;box-shadow:inset 0 -3px var(--teal)}
+#sw{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}#sw button{aspect-ratio:1;background-size:cover}#sw button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+#swn{margin:12px 0 0;font-weight:500}#fin small{display:block;font-size:13px;line-height:1.4}
+#map{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}#map svg{display:block;width:100%;height:auto;cursor:pointer;touch-action:manipulation}
+#mtabs{display:none}
+.dim{direction:rtl;position:fixed;top:0;left:0;background:var(--ink);color:#fff;font-size:14px;font-weight:500;padding:1px 8px;white-space:nowrap;pointer-events:none;will-change:transform}
+#load{position:fixed;inset:0;background:var(--bg);display:grid;place-content:center;justify-items:center;gap:22px;text-align:center;padding:24px;transition:opacity .6s;z-index:5}#load img{height:62px}#load p{margin:0;font-size:18px}
+#bar{width:240px;height:4px;background:var(--line)}#bar i{display:block;height:100%;width:0;background:var(--teal)}
+#hint{position:fixed;top:76px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 16px;transition:opacity .5s;pointer-events:none;text-align:center;width:max-content;max-width:calc(100vw - 32px)}
+@media(max-height:760px) and (min-width:901px){#map svg{width:78%;margin:auto}}
+@media(max-width:900px){
+ #logo{padding:12px 14px}#logo img{height:28px}#opts button{padding:0 13px;font-size:15px}
+ #mtabs{display:flex;left:0;right:0;bottom:0;border-top:1px solid var(--line);z-index:2}#mtabs button{flex:1;min-height:52px;font-weight:500}#mtabs button[aria-selected=true]{box-shadow:inset 0 3px var(--teal);font-weight:600}
+ #info,#fin{left:0;right:0;bottom:52px;width:auto;display:none}#info{padding:14px 18px 0}#info h1{font-size:19px}#info p{font-size:15px;margin-bottom:8px}#info dl{display:none}#links{margin-bottom:4px}#tour{margin:0 -18px}
+ body[data-tab=tour] #info,body[data-tab=fin] #fin,body[data-tab=map] #fin{display:block}
+ body[data-tab=tour] #fsec small{display:block}
+ body[data-tab=fin] #map{display:none}body[data-tab=map] #fsec{display:none}body[data-tab=map] #map{margin:0;padding:0;border:0}#map svg{width:auto;max-width:100%;height:38vh;margin:auto}
+}
+@media(max-width:900px) and (max-height:480px){#info p{display:none}#sw{grid-template-columns:repeat(12,1fr)}}
+.tnote{font-size:12px;line-height:1.35}#info p.tnote{font-size:12px}
+@media(min-width:901px){.tnote{display:none}}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body data-tab="tour">
+<div id="view" role="application" aria-label="חדר ילדים בתלת-ממד. חצים להליכה, גרירה להסתכלות מסביב" tabindex="0"></div>
+<div id="dims" aria-hidden="true"></div>
+<a id="logo" class="panel" href="/product.html?id=desk-160">חזרה לארון · Natural Comfort</a>
+<div id="opts" class="panel"><button id="eve" aria-pressed="false">ערב</button><button id="dim" aria-pressed="false">מידות</button></div>
+<div id="hint">גוררים כדי להסתכל, לוחצים על הרצפה כדי ללכת</div>
+<section id="info" class="panel" aria-live="polite">
+  <h1 id="t"></h1><p id="d"></p><dl id="spec"></dl><div id="links"></div><p class="tnote">התמונה היא הדמיה להמחשה בלבד ואינה מחייבת. ייתכנו הבדלים בגוון, במרקם ובפרטים בין ההדמיה למוצר בפועל, וייתכנו טעויות.</p>
+  <div id="tour"><button id="prev">הקודם</button><button id="play">סיור מודרך</button><button id="next">הבא</button></div>
+</section>
+<section id="fin" class="panel">
+  <div id="fsec">
+    <div class="tabs" role="tablist"><button role="tab" data-k="body" aria-selected="true">ארון שולחן</button><button role="tab" data-k="front" aria-selected="false">מיטה</button></div>
+    <div id="sw"></div><p id="swn"></p><small>התמונה היא הדמיה להמחשה בלבד ואינה מחייבת. ייתכנו הבדלים בגוון, במרקם ובפרטים בין ההדמיה למוצר בפועל, וייתכנו טעויות.</small>
+  </div>
+  <div id="map"></div>
+</section>
+<nav id="mtabs" class="panel" role="tablist"><button role="tab" data-t="tour" aria-selected="true">סיור</button><button role="tab" data-t="fin" aria-selected="false">גימורים</button><button role="tab" data-t="map" aria-selected="false">תוכנית</button></nav>
+<div id="load"><p id="lt">מכינים את החדר</p><div id="bar"><i></i></div></div>
+<script>window.ROOM_LINKS={};</script>
+<script type="module" src="room.js"></script>
+</body>
+</html>

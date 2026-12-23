@@ -140,6 +140,8 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(28px,2.8vw,36px);l
 .hnd:hover{border-color:var(--champagne-lt)}
 .hnd[aria-pressed=true]{border-color:var(--ink)}
 .hnd[aria-pressed=true] b{color:var(--ink)}
+.hnd small{display:block;font-size:11px;font-weight:400;line-height:1.35}
+.room3d{display:block;text-align:center;border:1px solid var(--ink);padding:13px;font-weight:600;color:var(--ink);margin-bottom:18px}
 .addons{display:flex;flex-direction:column;gap:10px}
 .ax-toggle{display:flex;align-items:center;gap:14px;width:100%;min-height:52px;border:1px solid var(--line);background:#fff;padding:13px 16px;font-family:inherit;font-size:16px;cursor:pointer;text-align:start}
 .ax-toggle:hover{background:var(--panel2,#f6f3ee)}
@@ -311,6 +313,8 @@ footer a:hover{color:var(--ink)}
         </svg>
       </a>
 
+      <a class="room3d" id="room3d" href="/room/" style="display:none">לסיבוב בחדר תלת-ממדי</a>
+
       <div class="opt" id="fin-wrap">
         <h2><span id="flbl">גימור דלתות</span><em id="fname">—</em></h2>
         <div class="track"><div class="slider" id="slider"></div></div>
@@ -403,6 +407,7 @@ footer a:hover{color:var(--ink)}
 </div></footer>
 
 <script src="/cart.js"></script>
+<script src="/handle-swap.js"></script>
 <script>
 const $ = s => document.querySelector(s);
 const dm = m => m.dims ? `${m.dims.w} × ${m.dims.h} × ${m.dims.d} ס״מ` : (m.category === 'bed' || m.category === 'mattress') ? 'לבחירת מידה' : 'מידות לפי התאמה אישית';
@@ -569,12 +574,46 @@ fetch('/products/catalog.json').then(r => r.json()).then(d => {
     idn.door_count ? ['דלתות', `${idn.door_count} דלתות ${slide ? 'הזזה' : 'פתיחה'}`] : null,
     slide ? ['מסילה', 'אלומיניום כסוף'] : null,
     idn.glass_doors ? ['זכוכית', 'דלתות ויטרינה עליונות'] : null,
-    m.handles ? ['ידיות', 'לבחירה מתוך 11 דגמים'] : null,
+    m.handles ? ['ידיות', `לבחירה מתוך ${m.id === 'desk-160' ? window.ncHandleSwap.list.length : 11} דגמים`] : null,
     (m.category === 'bed' || m.category === 'mattress') ? ['התאמה', 'לפי מידת המזרן שבחרתם'] : ['התאמה', 'נבנה למידות הקיר שלכם'],
   ].filter(Boolean).map(([k, v]) => `<div class="row"><b>${k}</b><span>${v}</span></div>`).join('');
 
-  // ידיות: 11 דגמים, כולן באותו מחיר. בחירת מפרט בלבד.
-  if (m.handles) {
+  // ארון 160: הידיות מוחלפות בתוך התמונה, וקישור לחדר התלת-ממדי
+  const swap = m.id === 'desk-160' ? window.ncHandleSwap : null;
+  let handleKey = null, handleTurn = 0;
+  const paintHandle = () => {
+    const turn = ++handleTurn;
+    const i = [...document.querySelectorAll('.tb')].findIndex(b => b.getAttribute('aria-pressed') === 'true');
+    let im = document.getElementById('vh');
+    if (!handleKey) { if (im && im.classList.contains('on')) showOnly(Math.max(0, i)); return; }
+    swap.draw(curF, handleKey).then(src => {
+      if (turn !== handleTurn) return;
+      if (!im) { $('#shot').insertAdjacentHTML('beforeend', '<img id="vh" alt="">'); im = $('#vh'); }
+      im.src = src; im.alt = `${m.name} בגימור ${fin(curF).name} עם הידית שנבחרה`;
+      im.dataset.base = rends[Math.max(0, i)].image;
+      document.querySelectorAll('.shot img').forEach(x => x.classList.toggle('on', x === im));
+    }).catch(() => { if (turn === handleTurn) $('#hndname').textContent = 'לא הצלחנו להציג את הידית. נסו שוב.'; });
+  };
+  if (swap) {
+    $('#room3d').style.display = '';
+    $('#room3d').href = '/room/';
+    $('#hnd-wrap').style.display = '';
+    $('#hnds').innerHTML = swap.list.map(h => `<button class="hnd" type="button" data-h="${h.k}" aria-pressed="false">
+        <img src="${swap.dir}thumbs/${h.k}.webp" alt="" loading="lazy">
+        <b>${h.name} <small>${h.desc}</small></b></button>`).join('');
+    $('#hnds').insertAdjacentHTML('afterend', '<p class="hnote">התמונה היא הדמיה להמחשה בלבד ואינה מחייבת. ייתכנו הבדלים בגוון, במרקם ובפרטים בין ההדמיה למוצר בפועל, וייתכנו טעויות.</p>');
+    $('#hnds').onclick = e => {
+      const b = e.target.closest('.hnd'); if (!b) return;
+      const on = b.getAttribute('aria-pressed') === 'true';
+      document.querySelectorAll('.hnd').forEach(x => x.setAttribute('aria-pressed','false'));
+      b.setAttribute('aria-pressed', on ? 'false' : 'true');
+      handleKey = on ? null : b.dataset.h;
+      $('#hndname').textContent = on ? 'לבחירה' : swap.list.find(h => h.k === handleKey).name;
+      updateWa();
+      paintHandle();
+      if (!on) $('#shot').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+  } else if (m.handles) {
     $('#hnd-wrap').style.display = '';
     $('#hnds').innerHTML = Array.from({length:11}, (_, k) => {
       const n = k + 1;
@@ -714,6 +753,7 @@ fetch('/products/catalog.json').then(r => r.json()).then(d => {
     $('#crumb-cat').href = `/category.html?line=${m.line_id}`;
     updateWa();
     history.replaceState(null, '', `?id=${m.id}&finish=${f.id}`);
+    if (handleKey) paintHandle();
   };
 
   // סוג בניית הארון — בחירת לקוח (מלמין / MDF / סנדוויץ')
@@ -1016,7 +1056,7 @@ fetch('/products/catalog.json').then(r => r.json()).then(d => {
       modelId:   m.id,
       name:      m.name,
       url:       location.href,
-      image:     cur ? cur.src : ((rends[0] && rends[0].image) || ''),
+      image:     cur ? (cur.dataset.base || cur.src) : ((rends[0] && rends[0].image) || ''),
       price:     priceNum,
       priceText: priceTxt,
       ship:      (typeof m.delivery_install === 'number') ? m.delivery_install : null,

@@ -574,14 +574,16 @@ fetch('/products/catalog.json').then(r => r.json()).then(d => {
     idn.door_count ? ['דלתות', `${idn.door_count} דלתות ${slide ? 'הזזה' : 'פתיחה'}`] : null,
     slide ? ['מסילה', 'אלומיניום כסוף'] : null,
     idn.glass_doors ? ['זכוכית', 'דלתות ויטרינה עליונות'] : null,
-    m.handles ? ['ידיות', `לבחירה מתוך ${m.id === 'desk-160' ? window.ncHandleSwap.list.length : 11} דגמים`] : null,
+    m.handles ? ['ידיות', `לבחירה מתוך ${window.ncHandleSwap.list.length} דגמים`] : null,
     (m.category === 'bed' || m.category === 'mattress') ? ['התאמה', 'לפי מידת המזרן שבחרתם'] : ['התאמה', 'נבנה למידות הקיר שלכם'],
   ].filter(Boolean).map(([k, v]) => `<div class="row"><b>${k}</b><span>${v}</span></div>`).join('');
 
-  // ארון 160: הידיות מוחלפות בתוך התמונה, וקישור לחדר התלת-ממדי
-  const swap = m.id === 'desk-160' ? window.ncHandleSwap : null;
+  // ידיות: אותה רשימה בכל המוצרים. בארון 160 הן גם מוחלפות בתוך התמונה, ויש קישור לחדר התלת-ממדי
+  const swap = m.handles ? window.ncHandleSwap : null;
+  const inPhoto = m.id === 'desk-160';
   let handleKey = null, handleTurn = 0;
   const paintHandle = () => {
+    if (!inPhoto) return;
     const turn = ++handleTurn;
     const i = [...document.querySelectorAll('.tb')].findIndex(b => b.getAttribute('aria-pressed') === 'true');
     let im = document.getElementById('vh');
@@ -595,8 +597,7 @@ fetch('/products/catalog.json').then(r => r.json()).then(d => {
     }).catch(() => { if (turn === handleTurn) $('#hndname').textContent = 'לא הצלחנו להציג את הידית. נסו שוב.'; });
   };
   if (swap) {
-    $('#room3d').style.display = '';
-    $('#room3d').href = '/room/';
+    if (inPhoto) $('#room3d').style.display = '';
     $('#hnd-wrap').style.display = '';
     $('#hnds').innerHTML = swap.list.map(h => `<button class="hnd" type="button" data-h="${h.k}" aria-pressed="false">
         <img src="${swap.dir}thumbs/${h.k}.webp" alt="" loading="lazy">
@@ -611,23 +612,7 @@ fetch('/products/catalog.json').then(r => r.json()).then(d => {
       $('#hndname').textContent = on ? 'לבחירה' : swap.list.find(h => h.k === handleKey).name;
       updateWa();
       paintHandle();
-      if (!on) $('#shot').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    };
-  } else if (m.handles) {
-    $('#hnd-wrap').style.display = '';
-    $('#hnds').innerHTML = Array.from({length:11}, (_, k) => {
-      const n = k + 1;
-      return `<button class="hnd" type="button" data-h="${n}" aria-pressed="false">
-        <img src="/img/handles/handle-${n}.jpg" alt="" loading="lazy">
-        <b>ידית ${n}</b></button>`;
-    }).join('');
-    $('#hnds').onclick = e => {
-      const b = e.target.closest('.hnd'); if (!b) return;
-      const on = b.getAttribute('aria-pressed') === 'true';
-      document.querySelectorAll('.hnd').forEach(x => x.setAttribute('aria-pressed','false'));
-      b.setAttribute('aria-pressed', on ? 'false' : 'true');
-      $('#hndname').textContent = on ? 'לבחירה' : `ידית ${b.dataset.h}`;
-      updateWa();
+      if (!on && inPhoto) $('#shot').scrollIntoView({ behavior: 'smooth', block: 'center' });
     };
   }
 

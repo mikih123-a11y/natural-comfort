@@ -51,14 +51,6 @@
    "_note": "לא בסרגל הסטנדרטי. גימור נוסף."
   },
   {
-   "id": "5180",
-   "name": "וונגה",
-   "swatch": "#2B221D",
-   "code": "5180",
-   "tier": 0,
-   "line": "קודש"
-  },
-  {
    "id": "7903",
    "name": "בטון מולבן",
    "swatch": "#CEC7C1",
@@ -321,7 +313,6 @@
    "name": "ספריית קודש 3 דלתות · דגם A",
    "price_note": "placeholder — למלא",
    "finishes": [
-    "5180",
     "7903",
     "7904",
     "mevuka"
@@ -333,12 +324,6 @@
     "רגליות אלומיניום"
    ],
    "renders": [
-    {
-     "finish": "5180",
-     "profile": "—",
-     "image": "/products/kodesh-3dl-a-5180.jpg",
-     "thumb": "/products/thumbs/kodesh-3dl-a-5180.jpg"
-    },
     {
      "finish": "7903",
      "profile": "—",
@@ -390,7 +375,6 @@
    "price_note": "placeholder — למלא",
    "finishes": [
     "shamenet",
-    "5180",
     "7903",
     "7904",
     "mevuka"
@@ -437,7 +421,6 @@
    "finishes": [
     "shamenet",
     "shahor",
-    "5180",
     "7903",
     "7904",
     "mevuka"
@@ -513,7 +496,6 @@
    ],
    "finishes": [
     "shamenet",
-    "5180",
     "shahor",
     "mevuka",
     "7903",
@@ -588,7 +570,6 @@
     "lavan",
     "shamenet",
     "mulban",
-    "5180",
     "mevuka",
     "7903",
     "7904"
@@ -605,12 +586,6 @@
      "profile": "—",
      "image": "/products/kodesh-4dl-eliyahu-lavan.jpg",
      "thumb": "/products/thumbs/kodesh-4dl-eliyahu-lavan.jpg"
-    },
-    {
-     "finish": "5180",
-     "profile": "—",
-     "image": "/products/kodesh-4dl-eliyahu-5180.jpg",
-     "thumb": "/products/thumbs/kodesh-4dl-eliyahu-5180.jpg"
     },
     {
      "finish": "mevuka",
@@ -667,7 +642,6 @@
    ],
    "finishes": [
     "shamenet",
-    "5180",
     "mulban",
     "mevuka",
     "7903",
@@ -679,12 +653,6 @@
      "profile": "—",
      "image": "/products/kodesh-5dl-tveria-shamenet.jpg",
      "thumb": "/products/thumbs/kodesh-5dl-tveria-shamenet.jpg"
-    },
-    {
-     "finish": "5180",
-     "profile": "—",
-     "image": "/products/kodesh-5dl-tveria-5180.jpg",
-     "thumb": "/products/thumbs/kodesh-5dl-tveria-5180.jpg"
     },
     {
      "finish": "7903",

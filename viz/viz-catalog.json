@@ -224,39 +224,6 @@
    "replaces": "wardrobe or cabinet"
   },
   {
-   "id": "kodesh-3dl-a--5180",
-   "model": "kodesh-3dl-a",
-   "finish_id": "5180",
-   "profile_id": null,
-   "name": "ספריית קודש 3 דלתות · דגם A · וונגה",
-   "line": "ספריות קודש",
-   "image": "/products/kodesh-3dl-a-5180.jpg",
-   "thumb": "/products/thumbs/kodesh-3dl-a-5180.jpg",
-   "finish": "וונגה",
-   "dims": {
-    "w": 120,
-    "h": 220,
-    "d": 45
-   },
-   "features": [
-    "ויטרינה עליונה · 3 דלתות זכוכית",
-    "קרניז מוגבה",
-    "בסיס תחתון · 3 דלתות",
-    "רגליות אלומיניום"
-   ],
-   "identity": {
-    "door_count": 6,
-    "door_type": "hinged",
-    "panel_seams_per_door": 0,
-    "frame_color": "none",
-    "glass_doors": true,
-    "_desc": "ויטרינה עליונה 3 דלתות זכוכית + קרניז · בסיס תחתון על רגליות"
-   },
-   "category": "bookshelf",
-   "placement": "against_wall",
-   "replaces": null
-  },
-  {
    "id": "kodesh-3dl-a--7903",
    "model": "kodesh-3dl-a",
    "finish_id": "7903",

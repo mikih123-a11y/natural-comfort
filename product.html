@@ -596,6 +596,9 @@ fetch('/products/catalog.json').then(r => r.json()).then(d => {
       document.querySelectorAll('.shot img').forEach(x => x.classList.toggle('on', x === im));
     }).catch(() => { if (turn === handleTurn) $('#hndname').textContent = 'לא הצלחנו להציג את הידית. נסו שוב.'; });
   };
+  if (m.id === 'kodesh-4dl-eliyahu') {
+    const l = $('#room3d'); l.href = '/3d/eliyahu/'; l.textContent = 'לצפייה בספרייה בתלת-ממד'; l.style.display = '';
+  }
   if (swap) {
     if (inPhoto) $('#room3d').style.display = '';
     $('#hnd-wrap').style.display = '';

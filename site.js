@@ -79,7 +79,7 @@
     + '#nc-ck.open{display:block}'
     + '#nc-ck .in{max-width:1000px;margin:0 auto;display:flex;gap:16px;'
     + 'align-items:center;flex-wrap:wrap;justify-content:space-between}'
-    + '#nc-ck p{margin:0;flex:1 1 320px;font-size:13.5px}'
+    + '#nc-ck p{margin:0;flex:1 1 320px;font-size:13.5px;color:#fff}'
     + '#nc-ck a{color:#cfe0f0;text-decoration:underline}'
     + '#nc-ck .b{display:flex;gap:9px;flex-wrap:wrap}'
     + '#nc-ck button{border:0;border-radius:8px;padding:11px 20px;font:600 14px inherit;'

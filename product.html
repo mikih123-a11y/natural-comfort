@@ -580,7 +580,7 @@ fetch('/products/catalog.json').then(r => r.json()).then(d => {
 
   // ידיות: אותה רשימה בכל המוצרים. בארון 160 הן גם מוחלפות בתוך התמונה, ויש קישור לחדר התלת-ממדי
   const swap = m.handles ? window.ncHandleSwap : null;
-  const inPhoto = m.id === 'desk-160';
+  const inPhoto = !!swap && swap.has(m.id);
   let handleKey = null, handleTurn = 0;
   const paintHandle = () => {
     if (!inPhoto) return;
@@ -599,8 +599,11 @@ fetch('/products/catalog.json').then(r => r.json()).then(d => {
   if (m.id === 'kodesh-4dl-eliyahu') {
     const l = $('#room3d'); l.href = '/3d/eliyahu/'; l.textContent = 'לצפייה בספרייה בתלת-ממד'; l.style.display = '';
   }
+  if (m.id === 'simple3-240') {
+    const l = $('#room3d'); l.href = '/3d/sliding/'; l.textContent = 'לצפייה בארון בתלת-ממד'; l.style.display = '';
+  }
   if (swap) {
-    if (inPhoto) $('#room3d').style.display = '';
+    if (m.id === 'desk-160') $('#room3d').style.display = '';
     $('#hnd-wrap').style.display = '';
     $('#hnds').innerHTML = swap.list.map(h => `<button class="hnd" type="button" data-h="${h.k}" aria-pressed="false">
         <img src="${swap.dir}thumbs/${h.k}.webp" alt="" loading="lazy">

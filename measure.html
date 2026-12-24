@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>איך מודדים קיר לארון לפי מידה · Natural Comfort</title>
+<meta name="description" content="שישה צעדים למדידת הקיר לפני הזמנת ארון או ספרייה: רוחב, גובה, עומק, מכשולים ודרך ההכנסה.">
+<link rel="canonical" href="https://naturalcomfort.co.il/measure.html">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="איך מודדים קיר לארון לפי מידה">
+<meta property="og:description" content="שישה צעדים למדידת הקיר לפני הזמנת ארון או ספרייה: רוחב, גובה, עומק, מכשולים ודרך ההכנסה.">
+<meta property="og:url" content="https://naturalcomfort.co.il/measure.html">
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;700&family=Assistant:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ink:#12283f;
+    --ink-soft:#5b6b7c;
+    --line:#e3e0d9;
+    --sand:#f7f5f1;
+    --paper:#ffffff;
+    --accent:#1b4a72;
+    --warn:#b4562e;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:'Assistant',system-ui,'Segoe UI',Arial,sans-serif;
+    line-height:1.6;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+  a{color:var(--accent)}
+
+  .hero{background:var(--sand);border-bottom:1px solid var(--line);padding:56px 0 48px}
+  .eyebrow{
+    display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;
+    color:var(--accent);border:1px solid var(--line);background:var(--paper);
+    border-radius:999px;padding:6px 14px;margin-bottom:18px;
+  }
+  h1{font-size:clamp(28px,5vw,46px);line-height:1.15;font-weight:800;
+     margin:0 0 14px;letter-spacing:-.015em;max-width:19ch}
+  h1 em{font-style:normal;color:var(--accent)}
+  .lede{font-size:clamp(16px,2.1vw,19px);color:var(--ink-soft);max-width:58ch;margin:0 0 26px}
+
+  .cta{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;
+       font-weight:700;font-size:16px;padding:14px 26px;border-radius:10px;
+       transition:transform .15s ease,background .15s ease}
+  .cta:hover{background:#153c5e;transform:translateY(-1px)}
+  .cta-note{display:block;margin-top:10px;font-size:13.5px;color:var(--ink-soft)}
+
+  section{padding:52px 0}
+  h2{font-size:clamp(22px,3.4vw,30px);font-weight:800;margin:0 0 8px;letter-spacing:-.01em}
+  .sub{color:var(--ink-soft);margin:0 0 28px;max-width:60ch}
+
+  /* ---------- Signature: מרחב הפינוי ---------- */
+  .clearance{
+    background:var(--sand);border:1px solid var(--line);border-radius:16px;
+    padding:26px 24px;display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center;
+  }
+  .clearance figure{margin:0}
+  .clearance svg{width:100%;height:auto;display:block}
+  .clearance figcaption{
+    margin-top:10px;font-size:14px;font-weight:700;text-align:center;
+  }
+  .clearance .bad figcaption{color:var(--warn)}
+  .clearance .good figcaption{color:var(--accent)}
+  .clearance-note{
+    grid-column:1/-1;margin:4px 0 0;font-size:15px;color:var(--ink-soft);
+    border-top:1px solid var(--line);padding-top:16px;
+  }
+
+  /* ---------- רשימת מהלכים ---------- */
+  .moves{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;
+         background:var(--line);border:1px solid var(--line);
+         border-radius:16px;overflow:hidden}
+  .move{background:var(--paper);padding:24px 22px}
+  .move h3{margin:0 0 6px;font-size:18px;font-weight:700}
+  .move p{margin:0;color:var(--ink-soft);font-size:15px}
+  .move .tag{
+    display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;
+    color:var(--accent);margin-bottom:9px;
+  }
+
+  /* ---------- טעויות ---------- */
+  .mistakes{list-style:none;padding:0;margin:0}
+  .mistakes li{
+    border-bottom:1px solid var(--line);padding:16px 0 16px 0;
+    display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;
+  }
+  .mistakes li:last-child{border-bottom:none}
+  .mistakes .x{
+    width:22px;height:22px;border-radius:50%;background:var(--warn);color:#fff;
+    font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;
+    margin-top:2px;flex:0 0 auto;
+  }
+  .mistakes strong{display:block;font-size:16.5px;margin-bottom:3px}
+  .mistakes span{color:var(--ink-soft);font-size:15px}
+
+  details{border-bottom:1px solid var(--line);padding:16px 0}
+  details summary{cursor:pointer;font-weight:700;font-size:16.5px;list-style:none;
+                  display:flex;justify-content:space-between;gap:14px}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:'+';color:var(--accent);font-weight:800;flex:0 0 auto}
+  details[open] summary::after{content:'–'}
+  details p{margin:10px 0 0;color:var(--ink-soft);font-size:15.5px;max-width:62ch}
+
+  .close-band{background:var(--sand);border-top:1px solid var(--line);padding:48px 0;text-align:center}
+  .close-band p{color:var(--ink-soft);margin:0 auto 22px;max-width:52ch}
+
+  @media (max-width:660px){
+    .clearance{grid-template-columns:1fr}
+    .moves{grid-template-columns:1fr}
+    .hero{padding:42px 0 38px}
+  }
+
+  /* הכותרת והפוטר המשותפים: site-header.css, footer-upgrade.css */
+</style>
+<link rel="stylesheet" href="/site-header.css">
+<link rel="stylesheet" href="/footer-upgrade.css">
+<link rel="stylesheet" href="/guide.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#FBFAF8">
+<link rel="apple-touch-icon" href="/pwa/apple-touch-icon.png">
+<style>.hero .eyebrow{color:#6b4f2a}</style></head>
+<body>
+
+<div id="nc-header"></div>
+<script src="/site-header.js"></script>
+
+
+<main><header class="hero"><div class="wrap"><div><span class="eyebrow">מדריך מדידה</span><h1>איך מודדים את הקיר</h1><p class="lede">סרט מדידה, דף ועשר דקות. המידות בסנטימטרים.</p></div></div></header>
+<section><div class="wrap"><h2>שישה צעדים</h2><ol><li><strong>רוחב.</strong> מודדים את הקיר מקצה לקצה בשלושה גבהים: ליד הרצפה, באמצע ולמעלה. רושמים את המידה הקטנה ביותר.</li><li><strong>גובה.</strong> מודדים מהרצפה לתקרה בשלוש נקודות: בשני הקצוות ובאמצע. רושמים את המידה הקטנה ביותר.</li><li><strong>עומק.</strong> בודקים כמה מקום יש מהקיר קדימה. בארון עם דלתות פתיחה צריך להשאיר גם מקום לדלת להיפתח, ברוחב הדלת.</li><li><strong>מה מפריע.</strong> מסמנים קורות, עמודים, קרניז, פנלים, שקעים, מתגים, מזגן וחלון, ומודדים את המרחק שלהם מהקצוות.</li><li><strong>דרך ההכנסה.</strong> בודקים מדרגות, מעלית ופתח הדלת, כדי שהרהיט יוכל להיכנס.</li><li><strong>תמונה.</strong> מצלמים את הקיר כולו מלפנים. אפשר להשתמש באותה תמונה גם בכלי ההדמיה.</li></ol></div></section><section><div class="wrap"><h2>לפני ששולחים</h2><p>מידות שאתם מוסרים הן באחריותכם, ורהיט שיוצר לפי מידה שגויה אינו ניתן להחזרה, להחלפה או לתיקון. אם אתם לא בטוחים, אפשר להזמין מדידה מקצועית בבית (שירות בתשלום), ואז האחריות למידות עוברת אלינו.</p><p>מודדים אחרי שהטיח והריצוף גמורים.</p></div></section></main>
+<footer class="footer"></footer>
+<script src="/footer-upgrade.js" defer></script>
+<script src="/pwa.js" defer></script>
+
+<script src="/site.js"></script>
+</body>
+</html>

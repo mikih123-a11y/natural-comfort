@@ -4,7 +4,7 @@
    מה לא נשמר לעולם: הזמנות, סל, פרטי לקוח, אדמין, פונקציות, POST.
    כדי לשחרר עדכון: להעלות מספר גרסה חדש ב-VERSION. */
 
-const VERSION = 'nc-2026-09-02c';
+const VERSION = 'nc-2026-12-25b';
 const SHELL = `${VERSION}-shell`;
 const PAGES = `${VERSION}-pages`;
 const IMAGES = `${VERSION}-images`;

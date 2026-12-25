@@ -4,7 +4,7 @@
    מה לא נשמר לעולם: הזמנות, סל, פרטי לקוח, אדמין, פונקציות, POST.
    כדי לשחרר עדכון: להעלות מספר גרסה חדש ב-VERSION. */
 
-const VERSION = 'nc-2026-12-25c';
+const VERSION = 'nc-2026-12-25d';
 const SHELL = `${VERSION}-shell`;
 const PAGES = `${VERSION}-pages`;
 const IMAGES = `${VERSION}-images`;
@@ -19,7 +19,7 @@ const NEVER = [
 self.addEventListener('install', (e) => {
   e.waitUntil(
     caches.open(SHELL).then((c) => c.addAll([
-      '/site-header.css', '/site-header.js', '/b/b.css', '/b/inner.css', '/b/nb.js', '/b/cut.js', '/premium-inner.css', '/luxury-home.css',
+      '/site-header.css', '/site-header.js', '/premium-inner.css', '/luxury-home.css',
       '/footer-upgrade.css', '/footer-upgrade.js', '/site.js', '/cart.js', '/pwa.js',
       '/manifest.webmanifest', '/pwa/icon-192.png', '/pwa/icon-512.png',
     ]).catch(() => null)).then(() => self.skipWaiting())

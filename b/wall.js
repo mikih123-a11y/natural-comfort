@@ -23,6 +23,4 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(d.ty){T=d.ty;PI=null;only('[data-ty]');$('.nb-rs').dataset.k='';fit()}if(d.pi){PI=d.pi;fit()}
  if(d.hs){only('[data-hs]');swap().then(()=>ncHandleSwap.draw('shahor',d.hs,'desk-160')).then(u=>{$('#nb-hp').src=u}).catch(()=>{})}
  if('m3'in d){const b=t.closest('article').querySelector('.nb-sh');b.innerHTML='<iframe src="/3d/sliding/?embed" title="ארון סימפל בתלת־ממד"></iframe>';t.remove()}});
-addEventListener('resize',fit);const h=document.documentElement,sc=()=>h.style.setProperty('--sc',6+94*h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)+'%');addEventListener('scroll',sc,{passive:true});
-document.addEventListener('DOMContentLoaded',()=>{const hd=$('header.header'),f=$('.footer');if(hd)hd.insertAdjacentHTML('beforeend','<div class="nb-tb" aria-hidden="true"><i class="nb-tk"></i></div>');setTimeout(()=>f&&f.insertAdjacentHTML('afterbegin','<div class="nb-ft nb-tk" aria-hidden="true"></div>'),0)});
-})();
+addEventListener('resize',fit);})();

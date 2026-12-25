@@ -9,10 +9,7 @@
 <meta name="theme-color" content="#FBFAF8">
 <link rel="apple-touch-icon" href="/pwa/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Natural">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Assistant:wght@300;400;600&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="/site-header.css">
+<link rel="stylesheet" href="/site-header.css">
 <link rel="stylesheet" href="/footer-upgrade.css">
 <link rel="stylesheet" href="/premium-inner.css">
 <style>
@@ -123,8 +120,9 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(32px,4.4vw,50px);l
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <link rel="stylesheet" href="/a11y.css">
+<link rel="stylesheet" href="/b/b.css"><link rel="stylesheet" href="/b/inner.css"><script src="/b/nb.js" defer></script>
 </head>
-<body>
+<body class="nb nb-i nb-cat">
 <a class="nc-skip" href="#main">דילוג לתוכן הראשי</a>
 
 <div id="nc-header"></div>
@@ -164,6 +162,7 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(32px,4.4vw,50px);l
 </main>
 
 <footer class="footer"></footer>
+<script src="/b/cut.js"></script>
 
 <script>
 const $ = s => document.querySelector(s);
@@ -275,7 +274,7 @@ fetch('/products/catalog.json').then(r => r.json()).then(d => {
     const extra = (m.finishes || []).length > 6 ? `<span>+${m.finishes.length - 6}</span>` : '';
     return `<a class="card" href="/product.html?id=${m.id}">
       <div class="ph"><span class="sz-tag">${byType ? d.lines[m.line_id].name : sizeLabel(m.line_id, sizeOf(m))}</span>
-        ${(m.renders && m.renders[0]) ? `<img src="${m.renders[0].thumb}" alt="${m.name}" loading="lazy">` : ''}</div>
+        ${(m.renders && m.renders[0]) ? `<img src="${ncSmall(m.renders[0].image, m.renders[0].thumb)}" alt="${m.name}" loading="lazy">` : ''}</div>
       <div class="b"><h3>${m.name}</h3><div class="dm">${dm(m)}</div>
         <div class="pr">${m.price_status === 'quote' ? 'לפי הצעת מחיר' : (m.price ? (m.price_status === 'from' ? 'החל מ־' : '') + nis(m.price) : 'מחיר לפי התאמה')}</div><div class="dots">${dots}${extra}</div></div></a>`;
   };
